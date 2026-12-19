@@ -1,18 +1,18 @@
 /* ==========================================================================
    Vital Fungi — dark-luxe storefront
-   Matte black · warm gold · cream. System fonts only (fast, private).
+   Sleek matte black · tealish-green accents · cool off-white. System fonts only (fast, private).
    ========================================================================== */
 
 :root {
-  --black: #0b0a09;
-  --surface: #131110;
-  --surface-2: #1a1714;
-  --line: rgba(201, 162, 77, 0.22);
-  --line-strong: rgba(201, 162, 77, 0.5);
-  --gold: #c9a24d;
-  --gold-bright: #e0bd6e;
-  --cream: #f3ead7;
-  --cream-muted: #c4b9a3; /* 9.6:1 on --black */
+  --black: #080a0a;
+  --surface: #0f1313;
+  --surface-2: #151b1a;
+  --line: rgba(79, 195, 173, 0.2);
+  --line-strong: rgba(79, 195, 173, 0.5);
+  --teal: #4fc3ad;
+  --teal-bright: #7adcc7;
+  --text: #eef3f1;
+  --text-muted: #b4c2be; /* ~10:1 on --black */
 
   --serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', 'URW Palladio L', P052, Georgia, serif;
   --sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
@@ -42,7 +42,7 @@ html {
 body {
   margin: 0;
   background: var(--black);
-  color: var(--cream);
+  color: var(--text);
   font-family: var(--sans);
   font-size: 1.0625rem;
   line-height: 1.65;
@@ -97,13 +97,13 @@ ol {
 }
 
 a {
-  color: var(--gold-bright);
+  color: var(--teal-bright);
   text-decoration-thickness: 1px;
   text-underline-offset: 0.2em;
 }
 
 a:hover {
-  color: var(--cream);
+  color: var(--text);
 }
 
 button,
@@ -120,13 +120,13 @@ fieldset {
 }
 
 :focus-visible {
-  outline: 2px solid var(--gold-bright);
+  outline: 2px solid var(--teal-bright);
   outline-offset: 3px;
   border-radius: 2px;
 }
 
 ::selection {
-  background: var(--gold);
+  background: var(--teal);
   color: var(--black);
 }
 
@@ -152,7 +152,7 @@ fieldset {
   top: -4rem;
   z-index: 100;
   padding: 0.6rem 1rem;
-  background: var(--gold);
+  background: var(--teal);
   color: var(--black);
   font-weight: 600;
   border-radius: var(--radius);
@@ -172,7 +172,7 @@ fieldset {
 
 .eyebrow {
   margin-bottom: 1.1rem;
-  color: var(--gold);
+  color: var(--teal);
   font-size: 0.78rem;
   font-weight: 600;
   letter-spacing: 0.24em;
@@ -180,7 +180,7 @@ fieldset {
 }
 
 .lede {
-  color: var(--cream-muted);
+  color: var(--text-muted);
   font-size: clamp(1.1rem, 2.4vw, 1.25rem);
   line-height: 1.6;
 }
@@ -193,7 +193,7 @@ fieldset {
   justify-content: center;
   min-height: 3.25rem;
   padding: 0.85rem 1.75rem;
-  border: 1px solid var(--gold);
+  border: 1px solid var(--teal);
   border-radius: var(--radius);
   font-size: 0.86rem;
   font-weight: 600;
@@ -206,25 +206,25 @@ fieldset {
 }
 
 .btn--primary {
-  background: var(--gold);
+  background: var(--teal);
   color: var(--black);
 }
 
 .btn--primary:hover {
-  background: var(--gold-bright);
-  border-color: var(--gold-bright);
+  background: var(--teal-bright);
+  border-color: var(--teal-bright);
   color: var(--black);
 }
 
 .btn--ghost {
   background: transparent;
-  color: var(--cream);
+  color: var(--text);
   border-color: var(--line-strong);
 }
 
 .btn--ghost:hover {
-  border-color: var(--gold-bright);
-  color: var(--gold-bright);
+  border-color: var(--teal-bright);
+  color: var(--teal-bright);
 }
 
 .btn--block {
@@ -252,19 +252,19 @@ fieldset {
   background: none;
   border: 0;
   border-radius: 50%;
-  color: var(--cream);
+  color: var(--text);
   cursor: pointer;
 }
 
 .icon-btn:hover {
-  color: var(--gold-bright);
+  color: var(--teal-bright);
 }
 
 .link-btn {
   padding: 0.5rem 0;
   background: none;
   border: 0;
-  color: var(--cream-muted);
+  color: var(--text-muted);
   font-size: 0.9rem;
   text-decoration: underline;
   text-underline-offset: 0.2em;
@@ -272,7 +272,7 @@ fieldset {
 }
 
 .link-btn:hover {
-  color: var(--cream);
+  color: var(--text);
 }
 
 /* Header ------------------------------------------------------------------ */
@@ -281,7 +281,7 @@ fieldset {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgba(11, 10, 9, 0.88);
+  background: rgba(8, 10, 10, 0.88);
   -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--line);
@@ -296,7 +296,7 @@ fieldset {
 }
 
 .wordmark {
-  color: var(--cream);
+  color: var(--text);
   font-family: var(--sans);
   font-size: 1rem;
   font-weight: 600;
@@ -321,7 +321,7 @@ fieldset {
   height: 1.15rem;
   padding: 0 0.3rem;
   border-radius: 1rem;
-  background: var(--gold);
+  background: var(--teal);
   color: var(--black);
   font-size: 0.7rem;
   font-weight: 700;
@@ -351,7 +351,7 @@ fieldset {
   display: block;
   padding: 0.85rem 0;
   border-bottom: 1px solid var(--line);
-  color: var(--cream);
+  color: var(--text);
   font-size: 0.82rem;
   font-weight: 500;
   letter-spacing: 0.18em;
@@ -360,7 +360,7 @@ fieldset {
 }
 
 .site-nav a:hover {
-  color: var(--gold-bright);
+  color: var(--teal-bright);
 }
 
 @media (min-width: 860px) {
@@ -407,7 +407,7 @@ fieldset {
 }
 
 .hero h1 em {
-  color: var(--gold);
+  color: var(--teal);
   font-style: italic;
 }
 
@@ -425,7 +425,7 @@ fieldset {
 
 .hero-note {
   margin-top: 1.25rem;
-  color: var(--cream-muted);
+  color: var(--text-muted);
   font-size: 0.9rem;
 }
 
@@ -468,7 +468,7 @@ fieldset {
   grid-template-columns: 1fr 1fr;
   gap: 1rem 1.5rem;
   padding-block: 1.5rem;
-  color: var(--cream);
+  color: var(--text);
   font-size: 0.76rem;
   font-weight: 500;
   letter-spacing: 0.16em;
@@ -496,12 +496,12 @@ fieldset {
 
 .section-head h2 + p {
   margin-top: 1.25rem;
-  color: var(--cream-muted);
+  color: var(--text-muted);
 }
 
 .section-foot {
   margin-top: 2.5rem;
-  color: var(--cream-muted);
+  color: var(--text-muted);
   font-size: 0.95rem;
 }
 
@@ -509,7 +509,7 @@ fieldset {
 
 .bundles {
   background:
-    radial-gradient(60rem 30rem at 85% 0%, rgba(201, 162, 77, 0.07), transparent 70%),
+    radial-gradient(60rem 30rem at 85% 0%, rgba(79, 195, 173, 0.07), transparent 70%),
     var(--black);
 }
 
@@ -534,7 +534,7 @@ fieldset {
   min-height: 2.75rem;
   padding: 0.4rem 0.75rem;
   border-radius: 999px;
-  color: var(--cream-muted);
+  color: var(--text-muted);
   font-size: 0.8rem;
   font-weight: 600;
   letter-spacing: 0.06em;
@@ -545,17 +545,17 @@ fieldset {
 }
 
 .mode-option input:checked + span {
-  background: var(--gold);
+  background: var(--teal);
   color: var(--black);
 }
 
 .mode-option input:focus-visible + span {
-  outline: 2px solid var(--gold-bright);
+  outline: 2px solid var(--teal-bright);
   outline-offset: 3px;
 }
 
 .mode-hint {
-  color: var(--cream-muted);
+  color: var(--text-muted);
   font-size: 0.92rem;
 }
 
@@ -588,13 +588,13 @@ fieldset {
 }
 
 .bundle-card:has(input:checked) {
-  border-color: var(--gold);
+  border-color: var(--teal);
   background: var(--surface-2);
-  box-shadow: inset 0 0 0 1px var(--gold);
+  box-shadow: inset 0 0 0 1px var(--teal);
 }
 
 .bundle-card:has(input:focus-visible) {
-  outline: 2px solid var(--gold-bright);
+  outline: 2px solid var(--teal-bright);
   outline-offset: 3px;
 }
 
@@ -603,7 +603,7 @@ fieldset {
   top: -0.7rem;
   left: 1rem;
   padding: 0.2rem 0.6rem;
-  background: var(--gold);
+  background: var(--teal);
   color: var(--black);
   border-radius: 2px;
   font-size: 0.66rem;
@@ -621,7 +621,7 @@ fieldset {
 
 .bundle-detail {
   grid-area: detail;
-  color: var(--cream-muted);
+  color: var(--text-muted);
   font-size: 0.9rem;
   line-height: 1.45;
 }
@@ -638,7 +638,7 @@ fieldset {
   padding: 0.15rem 0.55rem;
   border: 1px solid var(--line-strong);
   border-radius: 999px;
-  color: var(--gold-bright);
+  color: var(--teal-bright);
   font-size: 0.72rem;
   font-weight: 600;
   letter-spacing: 0.04em;
@@ -657,7 +657,7 @@ fieldset {
   display: grid;
   justify-items: end;
   line-height: 1.2;
-  color: var(--cream-muted);
+  color: var(--text-muted);
   transition: color 0.2s var(--ease);
 }
 
@@ -680,12 +680,12 @@ fieldset {
 /* The active purchase type is emphasised; the other stays for comparison. */
 .selector[data-mode='onetime'] .price--onetime,
 .selector[data-mode='subscription'] .price--subscription {
-  color: var(--cream);
+  color: var(--text);
 }
 
 .selector[data-mode='onetime'] .price--onetime .price-value,
 .selector[data-mode='subscription'] .price--subscription .price-value {
-  color: var(--gold-bright);
+  color: var(--teal-bright);
   font-size: 1.7rem;
 }
 
@@ -717,7 +717,7 @@ fieldset {
 }
 
 .summary-mode {
-  color: var(--cream-muted);
+  color: var(--text-muted);
   font-size: 0.85rem;
   line-height: 1.4;
 }
@@ -735,11 +735,11 @@ fieldset {
 
 .summary-price strong {
   font-weight: 400;
-  color: var(--gold-bright);
+  color: var(--teal-bright);
 }
 
 .summary-price s {
-  color: var(--cream-muted);
+  color: var(--text-muted);
   font-size: 1.05rem;
 }
 
@@ -762,11 +762,11 @@ fieldset {
 }
 
 .stepper-btn:hover:not(:disabled) {
-  color: var(--gold-bright);
+  color: var(--teal-bright);
 }
 
 .stepper-btn:disabled {
-  color: #6f675a;
+  color: #8a9a96;
   cursor: not-allowed;
 }
 
@@ -787,13 +787,13 @@ fieldset {
 }
 
 .ship-progress.is-unlocked .ship-text {
-  color: var(--gold-bright);
+  color: var(--teal-bright);
 }
 
 .ship-bar {
   height: 6px;
   overflow: hidden;
-  background: rgba(243, 234, 215, 0.14);
+  background: rgba(238, 243, 241, 0.14);
   border-radius: 999px;
 }
 
@@ -801,7 +801,7 @@ fieldset {
   display: block;
   width: 100%;
   height: 100%;
-  background: linear-gradient(90deg, #a78435, var(--gold-bright));
+  background: linear-gradient(90deg, #2f8f7d, var(--teal-bright));
   border-radius: inherit;
   transform: scaleX(0);
   transform-origin: left center;
@@ -810,7 +810,7 @@ fieldset {
 
 .ship-note,
 .ship-context {
-  color: var(--cream-muted);
+  color: var(--text-muted);
   font-size: 0.82rem;
 }
 
@@ -907,7 +907,7 @@ html:not(.js) .selector {
 
 .blend-art figcaption {
   margin-top: 0.9rem;
-  color: var(--cream-muted);
+  color: var(--text-muted);
   font-family: var(--serif);
   font-style: italic;
   font-size: 0.95rem;
@@ -926,7 +926,7 @@ html:not(.js) .selector {
 }
 
 .mushroom-num {
-  color: var(--gold);
+  color: var(--teal);
   font-family: var(--serif);
   font-size: 1.25rem;
   line-height: 1.4;
@@ -939,13 +939,13 @@ html:not(.js) .selector {
 .latin {
   display: inline-block;
   margin-left: 0.4rem;
-  color: var(--gold);
+  color: var(--teal);
   font-size: 0.95rem;
   font-style: italic;
 }
 
 .mushroom-list p {
-  color: var(--cream-muted);
+  color: var(--text-muted);
 }
 
 @media (min-width: 960px) {
@@ -976,7 +976,7 @@ html:not(.js) .selector {
 
 .ritual-kicker {
   margin-bottom: 2.25rem;
-  color: var(--gold);
+  color: var(--teal);
   font-size: 0.74rem;
   font-weight: 600;
   letter-spacing: 0.22em;
@@ -989,7 +989,7 @@ html:not(.js) .selector {
 }
 
 .ritual-card p:last-child {
-  color: var(--cream-muted);
+  color: var(--text-muted);
 }
 
 @media (min-width: 640px) {
@@ -1008,7 +1008,7 @@ html:not(.js) .selector {
 
 .story {
   background:
-    radial-gradient(50rem 26rem at 15% 100%, rgba(201, 162, 77, 0.08), transparent 70%),
+    radial-gradient(50rem 26rem at 15% 100%, rgba(79, 195, 173, 0.08), transparent 70%),
     var(--surface);
   border-block: 1px solid var(--line);
 }
@@ -1021,7 +1021,7 @@ html:not(.js) .selector {
   display: grid;
   gap: 1.25rem;
   margin-top: 2rem;
-  color: var(--cream);
+  color: var(--text);
   font-family: var(--serif);
   font-size: clamp(1.15rem, 2.6vw, 1.4rem);
   line-height: 1.6;
@@ -1029,7 +1029,7 @@ html:not(.js) .selector {
 
 .story-sign {
   margin-top: 2rem;
-  color: var(--gold);
+  color: var(--teal);
   font-family: var(--serif);
   font-style: italic;
   font-size: 1.1rem;
@@ -1072,8 +1072,8 @@ html:not(.js) .selector {
   width: 0.7rem;
   height: 0.7rem;
   margin-right: 0.3rem;
-  border-right: 1.5px solid var(--gold);
-  border-bottom: 1.5px solid var(--gold);
+  border-right: 1.5px solid var(--teal);
+  border-bottom: 1.5px solid var(--teal);
   transform: translateY(-25%) rotate(45deg);
   transition: transform 0.25s var(--ease);
 }
@@ -1083,7 +1083,7 @@ html:not(.js) .selector {
 }
 
 .faq-list summary:hover {
-  color: var(--gold-bright);
+  color: var(--teal-bright);
 }
 
 .faq-answer {
@@ -1091,7 +1091,7 @@ html:not(.js) .selector {
   gap: 0.9rem;
   max-width: 44rem;
   padding: 0 0 1.6rem;
-  color: var(--cream-muted);
+  color: var(--text-muted);
 }
 
 /* Footer ------------------------------------------------------------------ */
@@ -1100,7 +1100,7 @@ html:not(.js) .selector {
   padding-block: 3.5rem 2.5rem;
   border-top: 1px solid var(--line);
   background: var(--black);
-  color: var(--cream-muted);
+  color: var(--text-muted);
   font-size: 0.95rem;
 }
 
@@ -1123,7 +1123,7 @@ html:not(.js) .selector {
 .footer-nav a {
   display: inline-block;
   padding: 0.4rem 0;
-  color: var(--cream);
+  color: var(--text);
   font-size: 0.8rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -1131,7 +1131,7 @@ html:not(.js) .selector {
 }
 
 .footer-nav a:hover {
-  color: var(--gold-bright);
+  color: var(--teal-bright);
 }
 
 .footer-legal {
@@ -1161,7 +1161,7 @@ html:not(.js) .selector {
   justify-content: space-between;
   gap: 1rem;
   padding: 0.75rem var(--gutter) calc(0.75rem + env(safe-area-inset-bottom));
-  background: rgba(19, 17, 16, 0.96);
+  background: rgba(15, 19, 19, 0.96);
   border-top: 1px solid var(--line-strong);
   transform: translateY(110%);
   visibility: hidden;
@@ -1195,7 +1195,7 @@ html:not(.js) .selector {
 /* Cart drawer ------------------------------------------------------------- */
 
 dialog {
-  color: var(--cream);
+  color: var(--text);
 }
 
 dialog::backdrop {
@@ -1261,7 +1261,7 @@ dialog::backdrop {
   justify-items: start;
   gap: 1.25rem;
   padding-block: 2.5rem;
-  color: var(--cream-muted);
+  color: var(--text-muted);
 }
 
 .cart-line {
@@ -1288,7 +1288,7 @@ dialog::backdrop {
 }
 
 .cart-line-detail {
-  color: var(--cream-muted);
+  color: var(--text-muted);
   font-size: 0.85rem;
   line-height: 1.4;
 }
@@ -1302,7 +1302,7 @@ dialog::backdrop {
 }
 
 .cart-line-was {
-  color: var(--cream-muted);
+  color: var(--text-muted);
   font-size: 0.85rem;
 }
 
@@ -1317,7 +1317,7 @@ dialog::backdrop {
   min-height: 2.75rem;
   padding: 0.5rem 2.25rem 0.5rem 0.8rem;
   background-color: var(--black);
-  background-image: linear-gradient(45deg, transparent 50%, var(--gold) 50%), linear-gradient(135deg, var(--gold) 50%, transparent 50%);
+  background-image: linear-gradient(45deg, transparent 50%, var(--teal) 50%), linear-gradient(135deg, var(--teal) 50%, transparent 50%);
   background-position: calc(100% - 1.05rem) 55%, calc(100% - 0.7rem) 55%;
   background-size: 0.35rem 0.35rem;
   background-repeat: no-repeat;
@@ -1360,12 +1360,12 @@ dialog::backdrop {
 }
 
 .cart-summary div:not(:first-child) {
-  color: var(--cream-muted);
+  color: var(--text-muted);
   font-size: 0.9rem;
 }
 
 .cart-note {
-  color: var(--cream-muted);
+  color: var(--text-muted);
   font-size: 0.8rem;
   line-height: 1.5;
 }
@@ -1386,7 +1386,7 @@ dialog::backdrop {
 
 .notice p:not(.eyebrow) {
   margin-top: 1rem;
-  color: var(--cream-muted);
+  color: var(--text-muted);
   overflow-wrap: anywhere;
 }
 
@@ -1438,7 +1438,7 @@ dialog::backdrop {
 
 .prose p:not(.lede):not(.eyebrow):not(.prose-meta),
 .prose li {
-  color: var(--cream-muted);
+  color: var(--text-muted);
 }
 
 .prose .eyebrow {
@@ -1453,11 +1453,11 @@ dialog::backdrop {
 }
 
 .prose li::marker {
-  color: var(--gold);
+  color: var(--teal);
 }
 
 .prose strong {
-  color: var(--cream);
+  color: var(--text);
   font-weight: 600;
 }
 
@@ -1470,7 +1470,7 @@ dialog::backdrop {
   margin-top: 3.5rem !important;
   padding-top: 1.25rem;
   border-top: 1px solid var(--line);
-  color: var(--cream-muted);
+  color: var(--text-muted);
   font-size: 0.85rem;
 }
 
@@ -1488,7 +1488,7 @@ dialog::backdrop {
 }
 
 .contact-list dt {
-  color: var(--gold);
+  color: var(--teal);
   font-size: 0.74rem;
   font-weight: 600;
   letter-spacing: 0.2em;

@@ -79,7 +79,7 @@ Cloudflare Pages `_redirects` cannot match on hostname, so set domain-level redi
 ## Content notes for the owner (please review before launch)
 
 - Copy is written to avoid therapeutic/health claims (Australian TGA/FSANZ). Keep it that way when editing.
-- Product imagery shows the **rebrand concept mockups** (Mycelial Gold and Naturalist Etching), not printed labels. Swap in photos of the final printed pouches when available.
+- Product imagery shows the **rebrand concept mockups** (sleek matte-black with tealish-green accents), not printed labels. Swap in photos of the final printed pouches when available.
 - Starter Kit accessory (stainless scoop **or** glass jar) and its SKU (`BL-SK-TBC`) are placeholders.
 - Shipping, returns, privacy and terms pages are **drafts**. The 30-day contact window for returns is carried over loosely from the old store's "30-day postage paid returns" and needs confirmation. Shipping rates and delivery timeframes are not stated because they are unconfirmed.
 - No reviews, customer counts, lab-testing or certification badges are included.

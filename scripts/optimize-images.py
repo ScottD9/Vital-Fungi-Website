@@ -13,8 +13,8 @@ OUT = Path(__file__).resolve().parent.parent / "public" / "assets"
 OUT.mkdir(parents=True, exist_ok=True)
 
 IMAGES = {
-    "artistic-1-mycelial-gold.png": "pouch-mycelial-gold",
-    "artistic-3-naturalist-etching.png": "pouch-naturalist-etching",
+    "sleek-black-teal-hero.png": "pouch-sleek-black-teal",
+    "sleek-black-teal-blend.png": "blend-sleek-black-teal",
 }
 WIDTHS = (640, 1152)
 
@@ -28,7 +28,7 @@ for src_name, out_name in IMAGES.items():
         print(f"{out_name}-{w}: {w}x{h}")
 
 # Open Graph / Twitter card image (1200x630) cropped from the hero mockup.
-im = Image.open(SRC / "artistic-1-mycelial-gold.png").convert("RGB")
+im = Image.open(SRC / "sleek-black-teal-hero.png").convert("RGB")
 crop_h = round(im.width * 630 / 1200)
 top = (im.height - crop_h) // 2 - 30
 og = im.crop((0, max(top, 0), im.width, max(top, 0) + crop_h)).resize((1200, 630), Image.LANCZOS)
