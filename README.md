@@ -83,3 +83,7 @@ Cloudflare Pages `_redirects` cannot match on hostname, so set domain-level redi
 - Starter Kit accessory (stainless scoop **or** glass jar) and its SKU (`BL-SK-TBC`) are placeholders.
 - Shipping, returns, privacy and terms pages are **drafts**. The 30-day contact window for returns is carried over loosely from the old store's "30-day postage paid returns" and needs confirmation. Shipping rates and delivery timeframes are not stated because they are unconfirmed.
 - No reviews, customer counts, lab-testing or certification badges are included.
+
+## Staging
+
+The site can be deployed to Cloudflare Pages before launch. `functions/_middleware.js` adds `X-Robots-Tag: noindex, nofollow` on every hostname except `vitalfunginutrition.com.au` / `www.vitalfunginutrition.com.au`, and serves `Disallow: /` robots.txt there, so `*.pages.dev` URLs stay out of search engines. No code change is needed at domain cutover.
