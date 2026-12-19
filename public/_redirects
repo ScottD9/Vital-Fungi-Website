@@ -1,0 +1,15 @@
+# Cloudflare Pages redirects.
+# https://developers.cloudflare.com/pages/configuration/redirects/
+#
+# NOTE: _redirects cannot match on hostname. The vitalfunginutrition.com ->
+# vitalfunginutrition.com.au and www -> apex redirects are configured in the
+# Cloudflare dashboard instead — see README.md ("Domain redirects").
+
+/index.html          /            301
+
+# Old Shopify URLs -> new equivalents
+/products/*          /#bundles    301
+/collections/*       /#bundles    301
+/pages/faqs          /#faq        301
+/pages/our-story-1   /#story      301
+/pages/contact-us    /contact     301

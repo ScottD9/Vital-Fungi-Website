@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /success
+Disallow: /cancel
+
+Sitemap: https://vitalfunginutrition.com.au/sitemap.xml

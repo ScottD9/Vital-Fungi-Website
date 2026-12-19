@@ -1,0 +1,17 @@
+import { cart } from './js/cart.js';
+import { initCartDrawer } from './js/cart-drawer.js';
+import { initNav, initStickyCta } from './js/nav.js';
+import { initSelector } from './js/selector.js';
+
+document.documentElement.classList.add('js');
+
+initCartDrawer();
+initNav();
+if (initSelector()) initStickyCta();
+
+// Stripe redirects to /success?session_id=… after a completed checkout;
+// only then is the saved cart cleared.
+if (document.body.dataset.page === 'success') {
+  const sessionId = new URLSearchParams(window.location.search).get('session_id');
+  if (sessionId) cart.clear();
+}
