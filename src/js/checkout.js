@@ -9,6 +9,7 @@
  */
 import { CHECKOUT_ENDPOINT, getPaymentLink } from '../config/stripe.js';
 import { REGION } from './region.js';
+import { getAffiliateRef } from './affiliate.js';
 
 export const SUPPORT_EMAIL = 'support@vitalfunginutrition.com';
 const MAILTO = `mailto:${SUPPORT_EMAIL}?subject=Vital%20Fungi%20order`;
@@ -19,13 +20,19 @@ function paymentLinkFor(lines) {
 }
 
 async function createSessionUrl(lines) {
+  const payload = {
+    region: REGION,
+    items: lines.map(({ id, qty, mode }) => ({ id, qty, mode })),
+  };
+  // The function prefers the vf_ref cookie; this is the fallback copy.
+  const affiliateRef = getAffiliateRef();
+  if (affiliateRef) payload.affiliateRef = affiliateRef;
+
   const res = await fetch(CHECKOUT_ENDPOINT, {
     method: 'POST',
+    credentials: 'same-origin', // send the vf_ref / vf_region cookies
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      region: REGION,
-      items: lines.map(({ id, qty, mode }) => ({ id, qty, mode })),
-    }),
+    body: JSON.stringify(payload),
   });
   if (!res.ok) return '';
   const data = await res.json();

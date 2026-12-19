@@ -1,4 +1,5 @@
 import { applyRegionContent } from './js/region.js';
+import { initAffiliate } from './js/affiliate.js';
 import { cart } from './js/cart.js';
 import { initCartDrawer } from './js/cart-drawer.js';
 import { initNav, initStickyCta } from './js/nav.js';
@@ -6,6 +7,7 @@ import { initSelector } from './js/selector.js';
 
 document.documentElement.classList.add('js');
 applyRegionContent();
+initAffiliate();
 
 initCartDrawer();
 initNav();

@@ -1,7 +1,8 @@
 /**
  * Cloudflare Pages Function — POST /api/create-checkout-session
  *
- * Body:    { "items": [ { "id": "pack3", "qty": 1, "mode": "onetime" | "subscription" } ] }
+ * Body:    { "items": [ { "id": "pack3", "qty": 1, "mode": "onetime" | "subscription" } ],
+ *            "affiliateRef": "healthspan" }   (optional; the vf_ref cookie wins)
  * Returns: { "url": "https://checkout.stripe.com/…" }
  *
  * Environment (Pages → Settings → Variables and Secrets):
@@ -25,6 +26,12 @@ import {
   getProduct,
   unitPriceCents,
 } from '../../shared/catalog.js';
+import {
+  AFFILIATE_COMMISSION_RATE,
+  AFFILIATE_COOKIE_DAYS,
+  affiliateRefFromCookieString,
+  sanitizeAffiliateRef,
+} from '../../shared/affiliate.js';
 
 /**
  * Region resolution:
@@ -40,6 +47,17 @@ export function resolveRegion(request, body) {
   const cookie = request.headers.get('Cookie') || '';
   const m = cookie.match(/(?:^|;\s*)vf_region=(au|global)(?:;|$)/);
   return m ? m[1] : 'au';
+}
+
+/**
+ * Affiliate attribution: the vf_ref cookie (set by the middleware for 90 days)
+ * wins; otherwise a string `affiliateRef` in the body. Both are sanitised;
+ * returns '' when there is no valid slug.
+ */
+export function resolveAffiliateRef(request, body) {
+  const fromCookie = affiliateRefFromCookieString(request.headers.get('Cookie'));
+  if (fromCookie) return fromCookie;
+  return body && typeof body.affiliateRef === 'string' ? sanitizeAffiliateRef(body.affiliateRef) : '';
 }
 
 function siteUrlFor(request, region) {
@@ -129,8 +147,18 @@ export function parseItems(body) {
   return { lines: [...merged.values()] };
 }
 
-/** Builds the form-encoded Stripe Checkout Session parameters. */
-export function buildSessionParams(lines, env = {}, region = 'au', siteUrl = getRegionConfig(region).origin) {
+/**
+ * Builds the form-encoded Stripe Checkout Session parameters.
+ * `options.affiliateRef` (optional) adds affiliate metadata to the session
+ * and, in subscription mode, to the subscription.
+ */
+export function buildSessionParams(
+  lines,
+  env = {},
+  region = 'au',
+  siteUrl = getRegionConfig(region).origin,
+  options = {},
+) {
   const totals = cartTotals(lines, region);
   const cfg = getRegionConfig(region);
   const currency = cfg.currency.toLowerCase();
@@ -141,6 +169,8 @@ export function buildSessionParams(lines, env = {}, region = 'au', siteUrl = get
   p.set('success_url', `${siteUrl}/success?session_id={CHECKOUT_SESSION_ID}`);
   p.set('cancel_url', `${siteUrl}/cancel`);
   p.set('billing_address_collection', 'auto');
+  // Lets shoppers enter promo codes (e.g. HEALTHSPAN10, PROTOCOL20) at checkout.
+  p.set('allow_promotion_codes', 'true');
   SHIPPING_COUNTRIES[cfg.id].forEach((c, i) => {
     p.set(`shipping_address_collection[allowed_countries][${i}]`, c);
   });
@@ -185,6 +215,19 @@ export function buildSessionParams(lines, env = {}, region = 'au', siteUrl = get
 
   p.set('metadata[region]', cfg.id);
   p.set('metadata[cart]', lines.map((l) => `${l.id}:${l.mode}:${l.qty}`).join(',').slice(0, 500));
+
+  const affiliateRef = sanitizeAffiliateRef(options?.affiliateRef);
+  if (affiliateRef) {
+    const affiliate = {
+      affiliate_ref: affiliateRef,
+      affiliate_commission_rate: AFFILIATE_COMMISSION_RATE,
+      affiliate_cookie_days: String(AFFILIATE_COOKIE_DAYS),
+    };
+    for (const [key, value] of Object.entries(affiliate)) {
+      p.set(`metadata[${key}]`, value);
+      if (mode === 'subscription') p.set(`subscription_data[metadata][${key}]`, value);
+    }
+  }
   return p;
 }
 
@@ -220,6 +263,8 @@ export async function onRequestPost({ request, env }) {
     return json({ error: 'invalid_region' }, 400, {}, request);
   }
 
+  const affiliateRef = resolveAffiliateRef(request, body);
+
   let stripeRes;
   try {
     stripeRes = await fetch(STRIPE_API, {
@@ -228,7 +273,7 @@ export async function onRequestPost({ request, env }) {
         Authorization: `Bearer ${env.STRIPE_SECRET_KEY}`,
         'Content-Type': 'application/x-www-form-urlencoded',
       },
-      body: buildSessionParams(lines, env, region, siteUrlFor(request, region)).toString(),
+      body: buildSessionParams(lines, env, region, siteUrlFor(request, region), { affiliateRef }).toString(),
     });
   } catch (err) {
     console.error('Stripe request failed', err?.message);

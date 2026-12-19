@@ -14,12 +14,17 @@
  *      other visitor on .com.au  -> https://vitalfunginutrition.com
  * 3. On vitalfunginutrition.com, canonical and og:url are rewritten to that
  *    host so each domain is self-canonical.
- * 4. Non-production hosts (*.pages.dev, localhost) get
+ * 4. Affiliate attribution: ?ref=<slug> (or ?via= / ?aff=) on a GET page
+ *    request sets vf_ref + vf_ref_ts for 90 days (last click wins). The
+ *    cookies are set on the served page and on the redirects above; redirects
+ *    keep the query string, so the destination host records it too.
+ * 5. Non-production hosts (*.pages.dev, localhost) get
  *    "X-Robots-Tag: noindex, nofollow", and /robots.txt disallows crawling.
  *    Both production domains are indexable; /robots.txt points at the
  *    host's own sitemap.
  */
 import { isRegion } from '../shared/catalog.js';
+import { affiliateCookies, affiliateRefFromParams } from '../shared/affiliate.js';
 
 const AU_HOSTS = new Set(['vitalfunginutrition.com.au', 'www.vitalfunginutrition.com.au']);
 const GLOBAL_HOSTS = new Set(['vitalfunginutrition.com', 'www.vitalfunginutrition.com']);
@@ -40,6 +45,25 @@ function readCookie(request, name) {
 
 function regionCookie(value, secure = true) {
   return `vf_region=${value}; Max-Age=2592000; Path=/; SameSite=Lax${secure ? '; Secure' : ''}`;
+}
+
+/** vf_ref / vf_ref_ts cookie strings for this request, or [] when there is no valid ref. */
+function affiliateCookiesFor(request, url) {
+  const isGet = request.method === 'GET' || request.method === 'HEAD';
+  if (!isGet || isStaticPath(url.pathname) || !isHtmlRequest(request)) return [];
+  const slug = affiliateRefFromParams(url.searchParams);
+  if (!slug) return [];
+  // Secure everywhere except plain-http localhost (wrangler pages dev).
+  const secure = !(url.protocol === 'http:' && url.hostname === 'localhost');
+  return affiliateCookies(slug, secure);
+}
+
+/** Copy of `response` with the given Set-Cookie values appended. */
+function withCookies(response, cookies) {
+  if (!cookies.length) return response;
+  const out = new Response(response.body, response);
+  for (const cookie of cookies) out.headers.append('Set-Cookie', cookie);
+  return out;
 }
 
 function isHtmlRequest(request) {
@@ -94,6 +118,7 @@ export async function onRequest(context) {
   const isGlobal = GLOBAL_HOSTS.has(host);
   const isProd = isAu || isGlobal;
   const isGet = request.method === 'GET' || request.method === 'HEAD';
+  const refCookies = affiliateCookiesFor(request, url);
 
   // ---- Non-production hosts: staging protection -------------------------------
   if (!isProd) {
@@ -114,6 +139,7 @@ export async function onRequest(context) {
     }
     const out = new Response(response.body, response);
     out.headers.set('X-Robots-Tag', 'noindex, nofollow');
+    for (const cookie of refCookies) out.headers.append('Set-Cookie', cookie);
     return out;
   }
 
@@ -144,6 +170,7 @@ export async function onRequest(context) {
       clean.searchParams.delete('region');
       const headers = new Headers({ Location: clean.pathname + clean.search, 'Cache-Control': 'no-store' });
       if (isRegion(q)) headers.append('Set-Cookie', regionCookie(q));
+      for (const cookie of refCookies) headers.append('Set-Cookie', cookie);
       return new Response(null, { status: 302, headers });
     }
   }
@@ -155,25 +182,30 @@ export async function onRequest(context) {
     const country = (request.cf && request.cf.country) || '';
     if (!BOT_RE.test(ua) && !isRegion(chosen) && country) {
       const australasia = country === 'AU' || country === 'NZ';
+      // The query string (including ?ref=) is preserved, so the destination
+      // host sets its own vf_ref cookie; it is also set here on this host.
       const suffix = url.pathname + url.search;
       if (isGlobal && australasia) {
-        return Response.redirect(AU_ORIGIN + suffix, 302);
+        return withCookies(Response.redirect(AU_ORIGIN + suffix, 302), refCookies);
       }
       if (isAu && !australasia) {
-        return Response.redirect(GLOBAL_ORIGIN + suffix, 302);
+        return withCookies(Response.redirect(GLOBAL_ORIGIN + suffix, 302), refCookies);
       }
     }
   }
 
   // ---- 3. Serve, rewriting canonical/OG URLs on .com ----------------------------
   const response = await next();
-  if (!isGlobal) return response;
+  if (!isGlobal) return withCookies(response, refCookies);
   const type = response.headers.get('Content-Type') || '';
-  if (!type.includes('text/html')) return response;
+  if (!type.includes('text/html')) return withCookies(response, refCookies);
 
-  return new HTMLRewriter()
-    .on('link[rel="canonical"]', new AttrRewriter('href'))
-    .on('meta[property="og:url"]', new AttrRewriter('content'))
-    .on('script[type="application/ld+json"]', new JsonLdRewriter())
-    .transform(response);
+  return withCookies(
+    new HTMLRewriter()
+      .on('link[rel="canonical"]', new AttrRewriter('href'))
+      .on('meta[property="og:url"]', new AttrRewriter('content'))
+      .on('script[type="application/ld+json"]', new JsonLdRewriter())
+      .transform(response),
+    refCookies,
+  );
 }
