@@ -28,11 +28,11 @@ Prices and product data live in one place: `shared/catalog.js` (used by both the
 
 | id | Product | One-time | Subscribe & Save (10%) |
 |---|---|---|---|
-| `single` | Vitality Blend 60g (30 servings, SKU `BL-VB-60-P`) | $40 | $36.00 |
-| `pack2` | 2-Pack (save 5%) | $76 | $68.40 |
-| `pack3` | 3-Pack (most popular, save 10%, free AU shipping) | $108 | $97.20 |
-| `pack6` | 6-Pack (best value, save 15%, free AU shipping) | $204 | $183.60 |
-| `starter` | Starter Kit (Vitality Blend 60g + stainless scoop or glass jar) | $54 | $48.60 |
+| `single` | Vitality Blend 60g (30 servings, SKU `BL-VB-60-P`) | $55 | $49.50 |
+| `pack2` | 2-Pack (save ~5%) | $104 | $93.60 |
+| `pack3` | 3-Pack (most popular, save ~10%, free AU shipping) | $148 | $133.20 |
+| `pack6` | 6-Pack (best value, save ~15%, free AU shipping) | $280 | $252.00 |
+| `starter` | Starter Kit (Vitality Blend 60g + stainless scoop or glass jar) | $69 | $62.10 |
 
 Free AU shipping on orders over $100 and on every 3-Pack/6-Pack.
 
@@ -99,16 +99,23 @@ Both domains are served by this Pages project.
 
 | Product | AUD one-time | AUD Subscribe & Save | USD one-time | USD Subscribe & Save |
 |---|---|---|---|---|
-| Vitality Blend 60g | $40 | $36.00 | $29 | $26.10 |
-| 2-Pack | $76 | $68.40 | $55 | $49.50 |
-| 3-Pack | $108 | $97.20 | $78 | $70.20 |
-| 6-Pack | $204 | $183.60 | $148 | $133.20 |
-| Starter Kit | $54 | $48.60 | $39 | $35.10 |
+| Vitality Blend 60g | $55 | $49.50 | $39 | $35.10 |
+| 2-Pack | $104 | $93.60 | $74 | $66.60 |
+| 3-Pack | $148 | $133.20 | $105 | $94.50 |
+| 6-Pack | $280 | $252.00 | $199 | $179.10 |
+| Starter Kit | $69 | $62.10 | $49 | $44.10 |
 
-Free shipping: orders over $100 AUD (.com.au) / over $75 USD (.com), and every 3-Pack/6-Pack. All prices, thresholds and flat shipping fees live in `shared/catalog.js` (`REGION_CONFIG`).
+Free shipping: orders over $100 AUD (.com.au) / over $90 USD (.com), and every 3-Pack/6-Pack. All prices, thresholds and flat shipping fees live in `shared/catalog.js` (`REGION_CONFIG`).
 
 - Preview both on `*.pages.dev` or localhost with `/?region=au` and `/?region=global`.
 - `functions/_middleware.js` handles `?region=` (sets `vf_region` cookie, 30 days), geo-routing (AU/NZ on .com → .com.au; other countries on .com.au → .com; 302), bot bypass, the footer region switcher target, host-matching canonical/OG/JSON-LD/sitemap/robots on .com, and staging noindex.
 - The checkout function picks the currency from the production host (preview hosts may pass `region`), charges server-side prices, and returns to the active domain.
 - Global checkout offers shipping addresses in US, CA, GB, NZ and AU (`SHIPPING_COUNTRIES` in `functions/api/create-checkout-session.js`) — confirm the list. Optional USD shipping rate: `STRIPE_SHIPPING_RATE_ID_USD`.
 - International shipping rates, duties/taxes and delivery destinations for .com orders still need owner confirmation.
+
+### Pricing rationale (19 Dec 2026)
+
+- AU comparables (official stores): SuperFeast Mason's Mushrooms 50g A$46 / 100g A$70; Teelixir Organic Mushroom Immunity 50g A$46 / 100g A$73.
+- US comparables: BlackGold Elixir 60g US$32.99; Real Mushrooms 5 Defenders 45g US$39.95.
+- Australia Post International Standard to US/Canada (from 1 Jul 2026): A$23.05 up to 250g, A$29.95 up to 500g.
+- USD free-shipping threshold US$90 means only the 3-Pack (US$105) and 6-Pack ship free; a 2-Pack (US$74) pays shipping, covering postage.

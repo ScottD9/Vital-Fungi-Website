@@ -27,11 +27,11 @@ export const REGION_CONFIG = {
     shippingPhrase: 'AU shipping',
     /** Prices in cents, keyed by product id. */
     prices: {
-      single: 40_00,
-      pack2: 76_00,
-      pack3: 108_00,
-      pack6: 204_00,
-      starter: 54_00,
+      single: 55_00,
+      pack2: 104_00,
+      pack3: 148_00,
+      pack6: 280_00,
+      starter: 69_00,
     },
   },
   global: {
@@ -40,16 +40,16 @@ export const REGION_CONFIG = {
     origin: 'https://vitalfunginutrition.com',
     currency: 'USD',
     label: 'North America & Global · USD',
-    freeShippingThresholdCents: 75_00,
+    freeShippingThresholdCents: 90_00,
     shippingPhrase: 'shipping',
     // USD prices — edit here only. Bundle discounts mirror the AUD tiers
     // (~5% / 10% / 15% off the single-pouch price).
     prices: {
-      single: 29_00,
-      pack2: 55_00,
-      pack3: 78_00,
-      pack6: 148_00,
-      starter: 39_00,
+      single: 39_00,
+      pack2: 74_00,
+      pack3: 105_00,
+      pack6: 199_00,
+      starter: 49_00,
     },
   },
 };
