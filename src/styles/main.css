@@ -1540,3 +1540,20 @@ dialog::backdrop {
 .bundle-detail .sku {
   white-space: nowrap;
 }
+
+/* Region switcher (footer) ------------------------------------------------ */
+.region-switch {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+.region-switch-option[aria-current="true"] {
+  color: var(--text);
+  font-weight: 600;
+}
+[data-region-content][hidden] {
+  display: none !important;
+}

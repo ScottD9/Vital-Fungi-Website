@@ -8,6 +8,7 @@
  *      submitted or marked as paid from the browser.
  */
 import { CHECKOUT_ENDPOINT, getPaymentLink } from '../config/stripe.js';
+import { REGION } from './region.js';
 
 export const SUPPORT_EMAIL = 'support@vitalfunginutrition.com';
 const MAILTO = `mailto:${SUPPORT_EMAIL}?subject=Vital%20Fungi%20order`;
@@ -21,7 +22,10 @@ async function createSessionUrl(lines) {
   const res = await fetch(CHECKOUT_ENDPOINT, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ items: lines.map(({ id, qty, mode }) => ({ id, qty, mode })) }),
+    body: JSON.stringify({
+      region: REGION,
+      items: lines.map(({ id, qty, mode }) => ({ id, qty, mode })),
+    }),
   });
   if (!res.ok) return '';
   const data = await res.json();

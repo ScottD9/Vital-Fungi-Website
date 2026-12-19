@@ -14,6 +14,12 @@
         <li><a href="/contact">Contact</a></li>
       </ul>
     </nav>
-    <p class="footer-legal">© 2026 Vital Fungi Nutrition. All prices in AUD and include GST.</p>
+    <div class="region-switch" aria-label="Region and currency">
+      <span class="region-switch-label">Region:</span>
+      <a class="region-switch-option" data-region-switch="au">Australia &amp; NZ · AUD</a>
+      <span aria-hidden="true">/</span>
+      <a class="region-switch-option" data-region-switch="global">North America &amp; Global · USD</a>
+    </div>
+    <p class="footer-legal">© 2026 Vital Fungi Nutrition. <span data-region-content="au">All prices in AUD and include GST.</span><span data-region-content="global" hidden>All prices in USD.</span></p>
   </div>
 </footer>

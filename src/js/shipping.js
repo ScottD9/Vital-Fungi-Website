@@ -1,19 +1,21 @@
-import { FREE_SHIPPING_THRESHOLD_CENTS, SHIPPING_FLAT_AUD } from '../../shared/catalog.js';
+import { SHIPPING_FLAT } from '../../shared/catalog.js';
+import { REGION, REGION_CONFIG } from './region.js';
 import { money } from './util.js';
 
-const THRESHOLD = money(FREE_SHIPPING_THRESHOLD_CENTS, { compact: true });
+const THRESHOLD = money(REGION_CONFIG.freeShippingThresholdCents, { compact: true });
+const PHRASE = REGION_CONFIG.shippingPhrase;
 
 /** What to say about the shipping cost when it is not free. */
 export function shippingCostLabel() {
-  return typeof SHIPPING_FLAT_AUD === 'number'
-    ? `${money(Math.round(SHIPPING_FLAT_AUD * 100))} flat-rate AU shipping`
+  return typeof SHIPPING_FLAT[REGION] === 'number'
+    ? `${money(Math.round(SHIPPING_FLAT[REGION] * 100))} flat-rate shipping`
     : 'Shipping calculated at checkout';
 }
 
 export function shippingProgressMarkup() {
   return `
     <p class="ship-text" data-ship-text></p>
-    <div class="ship-bar" role="progressbar" aria-label="Progress towards free AU shipping"
+    <div class="ship-bar" role="progressbar" aria-label="Progress towards free shipping"
          aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-ship-bar>
       <span class="ship-bar-fill" data-ship-fill></span>
     </div>
@@ -35,11 +37,11 @@ export function updateShippingProgress(root, totals) {
   let message;
   let noteText = '';
   if (totals.count === 0) {
-    message = `Free AU shipping on orders over ${THRESHOLD}`;
+    message = `Free ${PHRASE} on orders over ${THRESHOLD}`;
   } else if (totals.freeShipping) {
-    message = 'You’ve unlocked free AU shipping';
+    message = `You’ve unlocked free ${PHRASE}`;
   } else {
-    message = `You’re ${money(totals.remainingCents)} away from free AU shipping`;
+    message = `You’re ${money(totals.remainingCents)} away from free ${PHRASE}`;
     noteText = shippingCostLabel();
   }
   text.textContent = message;

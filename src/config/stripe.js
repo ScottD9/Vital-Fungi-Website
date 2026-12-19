@@ -20,13 +20,32 @@
  *
  * Product ids must match shared/catalog.js.
  */
-export const PAYMENT_LINKS = {
+import { REGION } from '../js/region.js';
+
+/**
+ * Payment Links per region: `au` (AUD, vitalfunginutrition.com.au) and
+ * `global` (USD, vitalfunginutrition.com). Create separate USD Payment Links
+ * for the global slots.
+ */
+export const PAYMENT_LINKS_BY_REGION = {
+  au: {
   single: { onetime: '', subscription: '' }, // Vitality Blend 60g — $40.00 / $36.00
   pack2: { onetime: '', subscription: '' }, // 2-Pack — $76.00 / $68.40
   pack3: { onetime: '', subscription: '' }, // 3-Pack — $108.00 / $97.20
   pack6: { onetime: '', subscription: '' }, // 6-Pack — $204.00 / $183.60
   starter: { onetime: '', subscription: '' }, // Starter Kit — $54.00 / $48.60
+  },
+  global: {
+    single: { onetime: '', subscription: '' }, // Vitality Blend 60g — $29.00 / $26.10
+    pack2: { onetime: '', subscription: '' }, // 2-Pack — $55.00 / $49.50
+    pack3: { onetime: '', subscription: '' }, // 3-Pack — $78.00 / $70.20
+    pack6: { onetime: '', subscription: '' }, // 6-Pack — $148.00 / $133.20
+    starter: { onetime: '', subscription: '' }, // Starter Kit — $39.00 / $35.10
+  },
 };
+
+/** Payment Links for the active storefront region. */
+export const PAYMENT_LINKS = PAYMENT_LINKS_BY_REGION[REGION];
 
 /** Endpoint of the Cloudflare Pages Function that creates Checkout Sessions. */
 export const CHECKOUT_ENDPOINT = '/api/create-checkout-session';

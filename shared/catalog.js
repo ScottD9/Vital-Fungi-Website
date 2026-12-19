@@ -1,24 +1,96 @@
 /**
  * Vital Fungi catalog — the single source of truth for products and prices.
  *
- * Imported by BOTH the browser (src/) and the Cloudflare Pages Function
- * (functions/api/create-checkout-session.js), so the server always charges
- * from this file and never trusts a price sent by the browser.
+ * Imported by BOTH the browser (src/) and the Cloudflare Pages Functions
+ * (functions/), so the server always charges from this file and never trusts
+ * a price sent by the browser.
  *
- * All money is stored in cents (AUD, GST inclusive) to avoid rounding errors.
+ * Two regions:
+ *   au      vitalfunginutrition.com.au  AUD, GST inclusive   (Australia & NZ)
+ *   global  vitalfunginutrition.com     USD                  (North America & rest of world)
+ *
+ * All money is stored in cents to avoid rounding errors.
  */
 
+export const REGIONS = ['au', 'global'];
+
+export const REGION_CONFIG = {
+  au: {
+    id: 'au',
+    host: 'vitalfunginutrition.com.au',
+    origin: 'https://vitalfunginutrition.com.au',
+    currency: 'AUD',
+    label: 'Australia & NZ · AUD',
+    /** Orders at or above this subtotal ship free. */
+    freeShippingThresholdCents: 100_00,
+    /** Short phrase used in shipping messages, e.g. "free AU shipping". */
+    shippingPhrase: 'AU shipping',
+    /** Prices in cents, keyed by product id. */
+    prices: {
+      single: 40_00,
+      pack2: 76_00,
+      pack3: 108_00,
+      pack6: 204_00,
+      starter: 54_00,
+    },
+  },
+  global: {
+    id: 'global',
+    host: 'vitalfunginutrition.com',
+    origin: 'https://vitalfunginutrition.com',
+    currency: 'USD',
+    label: 'North America & Global · USD',
+    freeShippingThresholdCents: 75_00,
+    shippingPhrase: 'shipping',
+    // USD prices — edit here only. Bundle discounts mirror the AUD tiers
+    // (~5% / 10% / 15% off the single-pouch price).
+    prices: {
+      single: 29_00,
+      pack2: 55_00,
+      pack3: 78_00,
+      pack6: 148_00,
+      starter: 39_00,
+    },
+  },
+};
+
+export function isRegion(value) {
+  return REGIONS.includes(value);
+}
+
+export function getRegionConfig(region) {
+  return REGION_CONFIG[isRegion(region) ? region : 'au'];
+}
+
+/** Region for a request hostname. Production hosts are fixed; others default to au. */
+export function regionForHost(hostname) {
+  const h = String(hostname || '').toLowerCase();
+  if (h === 'vitalfunginutrition.com' || h === 'www.vitalfunginutrition.com') return 'global';
+  return 'au';
+}
+
+export function isProductionHost(hostname) {
+  const h = String(hostname || '').toLowerCase();
+  return (
+    h === 'vitalfunginutrition.com' ||
+    h === 'www.vitalfunginutrition.com' ||
+    h === 'vitalfunginutrition.com.au' ||
+    h === 'www.vitalfunginutrition.com.au'
+  );
+}
+
+/** Backwards-compatible default currency (AUD). */
 export const CURRENCY = 'AUD';
 
-/** Orders at or above this subtotal ship free within Australia. */
-export const FREE_SHIPPING_THRESHOLD_CENTS = 100_00;
-
 /**
- * Flat AU shipping fee (in dollars) for orders below the free-shipping
- * threshold. Leave as `null` until the owner confirms the rate — the site then
- * shows "Shipping calculated at checkout" instead of inventing a fee.
+ * Flat shipping fee (in whole currency units) for orders below the free
+ * threshold, per region. Leave as `null` until the owner confirms the rate —
+ * the site then shows "Shipping calculated at checkout".
  */
-export const SHIPPING_FLAT_AUD = null;
+export const SHIPPING_FLAT = { au: null, global: null };
+
+/** Backwards-compatible alias. */
+export const SHIPPING_FLAT_AUD = SHIPPING_FLAT.au;
 
 /** Subscribe & Save discount (0.10 = 10% off). */
 export const SUBSCRIPTION_DISCOUNT = 0.1;
@@ -36,18 +108,16 @@ export const MAX_QTY = 10;
 export const MODES = ['onetime', 'subscription'];
 
 /**
- * freeShipping: the pack is advertised with "Free AU Shipping", so it ships
- * free even when its Subscribe & Save price falls below the threshold
- * (the 3-Pack is $97.20 on subscription).
+ * freeShipping: the pack is advertised with free shipping, so it ships free
+ * even when its Subscribe & Save price falls below the threshold.
  */
-export const PRODUCTS = [
+const BASE_PRODUCTS = [
   {
     id: 'single',
     name: 'Vitality Blend 60g',
     detail: '1 pouch · 30 servings',
     sku: 'BL-VB-60-P',
     pouches: 1,
-    priceCents: 40_00,
     badge: '',
     tags: [],
     freeShipping: false,
@@ -58,7 +128,6 @@ export const PRODUCTS = [
     detail: '2 × Vitality Blend 60g',
     sku: 'BL-VB-60-P',
     pouches: 2,
-    priceCents: 76_00,
     badge: '',
     tags: ['Save 5%'],
     freeShipping: false,
@@ -69,9 +138,8 @@ export const PRODUCTS = [
     detail: '3 × Vitality Blend 60g',
     sku: 'BL-VB-60-P',
     pouches: 3,
-    priceCents: 108_00,
     badge: 'Most Popular',
-    tags: ['Save 10%', 'Free AU Shipping'],
+    tags: ['Save 10%', 'Free shipping'],
     freeShipping: true,
   },
   {
@@ -80,9 +148,8 @@ export const PRODUCTS = [
     detail: '6 × Vitality Blend 60g',
     sku: 'BL-VB-60-P',
     pouches: 6,
-    priceCents: 204_00,
     badge: 'Best Value',
-    tags: ['Save 15%', 'Free AU Shipping'],
+    tags: ['Save 15%', 'Free shipping'],
     freeShipping: true,
   },
   {
@@ -92,15 +159,33 @@ export const PRODUCTS = [
     // TODO(owner): placeholder SKU — replace once the accessory is confirmed.
     sku: 'BL-SK-TBC',
     pouches: 1,
-    priceCents: 54_00,
     badge: '',
     tags: ['Pouch + accessory'],
     freeShipping: false,
   },
 ];
 
-export function getProduct(id) {
-  return PRODUCTS.find((p) => p.id === id) || null;
+const PRODUCTS_BY_REGION = Object.fromEntries(
+  REGIONS.map((region) => [
+    region,
+    BASE_PRODUCTS.map((p) => ({
+      ...p,
+      tags: p.tags.map((tag) => (tag === 'Free shipping' && region === 'au' ? 'Free AU Shipping' : tag)),
+      priceCents: REGION_CONFIG[region].prices[p.id],
+    })),
+  ]),
+);
+
+/** Products with prices for a region ('au' | 'global'). */
+export function getProducts(region = 'au') {
+  return PRODUCTS_BY_REGION[isRegion(region) ? region : 'au'];
+}
+
+/** Backwards-compatible default product list (AUD). */
+export const PRODUCTS = getProducts('au');
+
+export function getProduct(id, region = 'au') {
+  return getProducts(region).find((p) => p.id === id) || null;
 }
 
 /** Unit price in cents for a product in the given mode. */
@@ -111,16 +196,17 @@ export function unitPriceCents(product, mode) {
 }
 
 /**
- * Totals for a list of { id, qty, mode } lines. Unknown ids are ignored.
+ * Totals for a list of { id, qty, mode } lines in a region. Unknown ids are ignored.
  * Used by the cart UI and by the checkout function.
  */
-export function cartTotals(lines) {
+export function cartTotals(lines, region = 'au') {
+  const cfg = getRegionConfig(region);
   let subtotalCents = 0;
   let count = 0;
   let hasFreeShippingPack = false;
   let hasSubscription = false;
   for (const line of lines) {
-    const product = getProduct(line.id);
+    const product = getProduct(line.id, cfg.id);
     if (!product) continue;
     subtotalCents += unitPriceCents(product, line.mode) * line.qty;
     count += line.qty;
@@ -128,14 +214,14 @@ export function cartTotals(lines) {
     if (line.mode === 'subscription') hasSubscription = true;
   }
   const freeShipping =
-    count > 0 && (hasFreeShippingPack || subtotalCents >= FREE_SHIPPING_THRESHOLD_CENTS);
+    count > 0 && (hasFreeShippingPack || subtotalCents >= cfg.freeShippingThresholdCents);
   return {
     subtotalCents,
     count,
     hasSubscription,
     freeShipping,
-    remainingCents: freeShipping ? 0 : Math.max(0, FREE_SHIPPING_THRESHOLD_CENTS - subtotalCents),
-    progress: freeShipping ? 1 : Math.min(1, subtotalCents / FREE_SHIPPING_THRESHOLD_CENTS),
+    remainingCents: freeShipping ? 0 : Math.max(0, cfg.freeShippingThresholdCents - subtotalCents),
+    progress: freeShipping ? 1 : Math.min(1, subtotalCents / cfg.freeShippingThresholdCents),
   };
 }
 

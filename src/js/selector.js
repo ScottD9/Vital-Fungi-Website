@@ -1,12 +1,12 @@
 import {
-  CURRENCY,
   MAX_QTY,
-  PRODUCTS,
+  getProducts,
   cartTotals,
   getProduct,
   intervalPhrase,
   unitPriceCents,
 } from '../../shared/catalog.js';
+import { CURRENCY, REGION } from './region.js';
 import { cart } from './cart.js';
 import { openCart } from './cart-drawer.js';
 import { shippingProgressMarkup, updateShippingProgress } from './shipping.js';
@@ -49,7 +49,7 @@ function cardMarkup(product) {
 }
 
 function update() {
-  const product = getProduct(state.id);
+  const product = getProduct(state.id, REGION);
   const unit = unitPriceCents(product, state.mode);
   const total = unit * state.qty;
   const isSub = state.mode === 'subscription';
@@ -71,7 +71,7 @@ function update() {
 
   // Progress reflects the cart as it would be after adding this selection.
   const cartLines = cart.lines;
-  const projected = cartTotals([...cartLines, { ...state }]);
+  const projected = cartTotals([...cartLines, { ...state }], REGION);
   updateShippingProgress(form.querySelector('[data-selector-ship]'), projected);
   form.querySelector('[data-ship-context]').hidden = cartLines.length === 0;
 
@@ -79,7 +79,7 @@ function update() {
 }
 
 export function selectBundle(id) {
-  if (!form || !getProduct(id)) return;
+  if (!form || !getProduct(id, REGION)) return;
   state.id = id;
   const input = form.querySelector(`input[name="bundle"][value="${id}"]`);
   if (input) input.checked = true;
@@ -87,7 +87,7 @@ export function selectBundle(id) {
 }
 
 export function addSelectionToCart() {
-  const product = getProduct(state.id);
+  const product = getProduct(state.id, REGION);
   cart.add(state.id, state.mode, state.qty);
   announce(`${product.name} added to cart`);
   openCart();
@@ -103,7 +103,7 @@ export function initSelector() {
   form = document.querySelector('[data-selector]');
   if (!form) return false;
 
-  form.querySelector('[data-bundle-options]').innerHTML = PRODUCTS.map(cardMarkup).join('');
+  form.querySelector('[data-bundle-options]').innerHTML = getProducts(REGION).map(cardMarkup).join('');
   form.querySelector('[data-selector-ship]').innerHTML = shippingProgressMarkup();
 
   form.addEventListener('change', (event) => {

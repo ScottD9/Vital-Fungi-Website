@@ -3,9 +3,11 @@
  * to localStorage. Nothing here talks to a server.
  */
 import { MAX_QTY, MODES, cartTotals, getProduct } from '../../shared/catalog.js';
+import { REGION } from './region.js';
 import { clamp } from './util.js';
 
-const STORAGE_KEY = 'vf_cart_v1';
+// Separate cart per region/currency, so AUD and USD carts never mix.
+const STORAGE_KEY = `vf_cart_v1_${REGION}`;
 const listeners = new Set();
 let lines = load();
 
@@ -48,7 +50,7 @@ export const cart = {
     return lines.map((l) => ({ ...l }));
   },
   get totals() {
-    return cartTotals(lines);
+    return cartTotals(lines, REGION);
   },
   subscribe(fn) {
     listeners.add(fn);

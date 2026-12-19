@@ -1,7 +1,7 @@
 # Cloudflare Pages redirects.
 # https://developers.cloudflare.com/pages/configuration/redirects/
 #
-# NOTE: _redirects cannot match on hostname. The vitalfunginutrition.com ->
+# NOTE: _redirects cannot match on hostname. The www -> apex redirects are zone Redirect Rules;
 # vitalfunginutrition.com.au and www -> apex redirects are configured in the
 # Cloudflare dashboard instead — see README.md ("Domain redirects").
 

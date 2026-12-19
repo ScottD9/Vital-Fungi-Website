@@ -87,3 +87,28 @@ Cloudflare Pages `_redirects` cannot match on hostname, so set domain-level redi
 ## Staging
 
 The site can be deployed to Cloudflare Pages before launch. `functions/_middleware.js` adds `X-Robots-Tag: noindex, nofollow` on every hostname except `vitalfunginutrition.com.au` / `www.vitalfunginutrition.com.au`, and serves `Disallow: /` robots.txt there, so `*.pages.dev` URLs stay out of search engines. No code change is needed at domain cutover.
+
+## Two regions: .com.au (AUD) and .com (USD)
+
+Both domains are served by this Pages project.
+
+| Region | Domain | Currency | Visitors |
+|---|---|---|---|
+| `au` | vitalfunginutrition.com.au | AUD (GST inclusive) | Australia & NZ |
+| `global` | vitalfunginutrition.com | USD | North America & rest of world |
+
+| Product | AUD one-time | AUD Subscribe & Save | USD one-time | USD Subscribe & Save |
+|---|---|---|---|---|
+| Vitality Blend 60g | $40 | $36.00 | $29 | $26.10 |
+| 2-Pack | $76 | $68.40 | $55 | $49.50 |
+| 3-Pack | $108 | $97.20 | $78 | $70.20 |
+| 6-Pack | $204 | $183.60 | $148 | $133.20 |
+| Starter Kit | $54 | $48.60 | $39 | $35.10 |
+
+Free shipping: orders over $100 AUD (.com.au) / over $75 USD (.com), and every 3-Pack/6-Pack. All prices, thresholds and flat shipping fees live in `shared/catalog.js` (`REGION_CONFIG`).
+
+- Preview both on `*.pages.dev` or localhost with `/?region=au` and `/?region=global`.
+- `functions/_middleware.js` handles `?region=` (sets `vf_region` cookie, 30 days), geo-routing (AU/NZ on .com → .com.au; other countries on .com.au → .com; 302), bot bypass, the footer region switcher target, host-matching canonical/OG/JSON-LD/sitemap/robots on .com, and staging noindex.
+- The checkout function picks the currency from the production host (preview hosts may pass `region`), charges server-side prices, and returns to the active domain.
+- Global checkout offers shipping addresses in US, CA, GB, NZ and AU (`SHIPPING_COUNTRIES` in `functions/api/create-checkout-session.js`) — confirm the list. Optional USD shipping rate: `STRIPE_SHIPPING_RATE_ID_USD`.
+- International shipping rates, duties/taxes and delivery destinations for .com orders still need owner confirmation.

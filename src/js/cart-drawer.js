@@ -1,11 +1,11 @@
 import {
-  CURRENCY,
   MAX_QTY,
   SUBSCRIPTION_DISCOUNT,
   getProduct,
   intervalPhrase,
   unitPriceCents,
 } from '../../shared/catalog.js';
+import { CURRENCY, REGION } from './region.js';
 import { cart, lineKey } from './cart.js';
 import { startCheckout } from './checkout.js';
 import { shippingCostLabel, shippingProgressMarkup, updateShippingProgress } from './shipping.js';
@@ -46,7 +46,7 @@ function build() {
 }
 
 function lineMarkup(line) {
-  const product = getProduct(line.id);
+  const product = getProduct(line.id, REGION);
   const key = lineKey(line);
   const unit = unitPriceCents(product, line.mode);
   const isSub = line.mode === 'subscription';
@@ -101,11 +101,11 @@ function render() {
     foot.innerHTML = `
       <dl class="cart-summary">
         <div><dt>Subtotal</dt><dd>${money(totals.subtotalCents)} ${CURRENCY}</dd></div>
-        <div><dt>Shipping</dt><dd>${totals.freeShipping ? 'Free (AU)' : shippingCostLabel()}</dd></div>
+        <div><dt>Shipping</dt><dd>${totals.freeShipping ? (REGION === 'au' ? 'Free (AU)' : 'Free') : shippingCostLabel()}</dd></div>
       </dl>
       ${totals.hasSubscription ? `<p class="cart-note">Subscription items renew every ${intervalPhrase()}. Cancel or pause anytime.</p>` : ''}
       <button type="button" class="btn btn--primary btn--block" data-checkout data-focus="checkout">Checkout</button>
-      <p class="cart-note">Prices in ${CURRENCY}, GST included. Secure payment by Stripe.</p>`;
+      <p class="cart-note">Prices in ${CURRENCY}${REGION === 'au' ? ', GST included' : ''}. Secure payment by Stripe.</p>`;
   }
 
   if (focusId) {
@@ -146,7 +146,7 @@ async function onClick(event) {
   } else if (el.dataset.lineRemove) {
     const line = findLine(el.dataset.lineRemove);
     cart.remove(el.dataset.lineRemove);
-    if (line) announce(`${getProduct(line.id).name} removed from cart`);
+    if (line) announce(`${getProduct(line.id, REGION).name} removed from cart`);
     drawer.querySelector('[data-cart-close]').focus();
   } else if (el.hasAttribute('data-checkout')) {
     el.disabled = true;
