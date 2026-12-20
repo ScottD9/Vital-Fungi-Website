@@ -4,6 +4,8 @@ import { money } from './util.js';
 
 const THRESHOLD = money(REGION_CONFIG.freeShippingThresholdCents, { compact: true });
 const PHRASE = REGION_CONFIG.shippingPhrase;
+// AU: the A$99 2-Pack sits exactly on the threshold, so say "$99 or more".
+const THRESHOLD_PHRASE = REGION === 'au' ? `of ${THRESHOLD} or more` : `over ${THRESHOLD}`;
 
 /** What to say about the shipping cost when it is not free. */
 export function shippingCostLabel() {
@@ -37,7 +39,7 @@ export function updateShippingProgress(root, totals) {
   let message;
   let noteText = '';
   if (totals.count === 0) {
-    message = `Free ${PHRASE} on orders over ${THRESHOLD}`;
+    message = `Free ${PHRASE} on orders ${THRESHOLD_PHRASE}`;
   } else if (totals.freeShipping) {
     message = `You’ve unlocked free ${PHRASE}`;
   } else {

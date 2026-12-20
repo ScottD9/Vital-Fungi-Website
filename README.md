@@ -29,15 +29,15 @@ Prices and product data live in one place: `shared/catalog.js` (used by both the
 | id | Product | One-time | Subscribe & Save (10%) |
 |---|---|---|---|
 | `single` | Vitality Blend 60g (30 servings, SKU `BL-VB-60-P`) | $55 | $49.50 |
-| `pack2` | 2-Pack (save ~10%) | $99 | $89.10 |
+| `pack2` | 2-Pack (save ~10%, free AU shipping) | $99 | $89.10 |
 | `pack3` | 3-Pack (most popular, save ~15%, free AU shipping) | $140 | $126.00 |
 | `pack6` | 6-Pack (best value, save ~20%, free AU shipping) | $264 | $237.60 |
 
-Free AU shipping on orders over $100 and on every 3-Pack/6-Pack.
+Free AU shipping on orders of $99 or more and on every 2-Pack/3-Pack/6-Pack (the AU 2-Pack always ships free, including on Subscribe & Save).
 
 Owner settings in `shared/catalog.js`:
 
-- `SHIPPING_FLAT_AUD` — flat AU shipping fee for orders under $100. `null` until confirmed; the site then says "Shipping calculated at checkout".
+- `SHIPPING_FLAT_AUD` — flat AU shipping fee for orders under $99. `null` until confirmed; the site then says "Shipping calculated at checkout".
 - `SUBSCRIPTION_INTERVAL` — renewal frequency (default every month). **Confirm the intended frequency.**
 
 ## Deploy to Cloudflare Pages
@@ -54,7 +54,7 @@ Two routes are supported; either is enough.
 **A. Checkout Sessions (recommended, supports any cart)**
 
 1. Pages project → Settings → Variables and Secrets → add `STRIPE_SECRET_KEY` (secret; use a test key first).
-2. Optional: `STRIPE_SHIPPING_RATE_ID` (`shr_…`) for a Stripe Shipping Rate charged on one-time orders under $100. Alternatively set `SHIPPING_FLAT_AUD` in `shared/catalog.js`.
+2. Optional: `STRIPE_SHIPPING_RATE_ID` (`shr_…`) for a Stripe Shipping Rate charged on one-time orders under $99. Alternatively set `SHIPPING_FLAT_AUD` in `shared/catalog.js`.
 3. Optional: fill Stripe Price IDs in `STRIPE_PRICE_IDS` inside the function. If left empty, prices are created inline from `shared/catalog.js`.
 
 **B. Payment Links (single item, quantity 1 only)**
@@ -63,7 +63,7 @@ Paste `https://buy.stripe.com/...` links into `src/config/stripe.js` (`PAYMENT_L
 
 If neither route is configured, the Checkout button shows an accessible notice: "Online checkout is coming soon — email support@vitalfunginutrition.com to order." The site never marks anything as paid.
 
-Before going live, test with Stripe test keys: one-time order under $100, order over $100, 3-Pack, subscription, and a mixed cart.
+Before going live, test with Stripe test keys: one-time order under $99, order of $99 or more, 2-Pack (ships free in AU, including on subscription), 3-Pack, subscription, and a mixed cart.
 
 ## Domain redirects
 
@@ -102,7 +102,7 @@ Both domains are served by this Pages project.
 | 3-Pack | $140 | $126.00 | $125 | $112.50 |
 | 6-Pack | $264 | $237.60 | $235 | $211.50 |
 
-Free shipping: orders over $100 AUD (.com.au) / over $90 USD (.com), and every 3-Pack/6-Pack. All prices, thresholds and flat shipping fees live in `shared/catalog.js` (`REGION_CONFIG`).
+Free shipping: orders of $99 AUD or more (.com.au) / over $90 USD (.com), and every 3-Pack/6-Pack. The 2-Pack always ships free in AU only (not on .com). All prices, thresholds and flat shipping fees live in `shared/catalog.js` (`REGION_CONFIG`).
 
 - Preview both on `*.pages.dev` or localhost with `/?region=au` and `/?region=global`.
 - `functions/_middleware.js` handles `?region=` (sets `vf_region` cookie, 30 days), geo-routing (AU/NZ on .com → .com.au; other countries on .com.au → .com; 302), bot bypass, the footer region switcher target, host-matching canonical/OG/JSON-LD/sitemap/robots on .com, and staging noindex.

@@ -22,7 +22,7 @@ export const REGION_CONFIG = {
     currency: 'AUD',
     label: 'Australia & NZ · AUD',
     /** Orders at or above this subtotal ship free. */
-    freeShippingThresholdCents: 100_00,
+    freeShippingThresholdCents: 99_00,
     /** Short phrase used in shipping messages, e.g. "free AU shipping". */
     shippingPhrase: 'AU shipping',
     /** Prices in cents, keyed by product id. */
@@ -108,6 +108,13 @@ export const MODES = ['onetime', 'subscription'];
 /**
  * freeShipping: the pack is advertised with free shipping, so it ships free
  * even when its Subscribe & Save price falls below the threshold.
+ *
+ * freeShippingRegions: same, but only in the listed regions. The AU 2-Pack
+ * (A$99) meets the A$99 threshold at full price, so it is advertised with
+ * free AU shipping and must also ship free on Subscribe & Save (A$89.10).
+ * The USD 2-Pack (US$88) is below the US$90 threshold and does not.
+ *
+ * regionTags: extra tags shown only in the listed region.
  */
 const BASE_PRODUCTS = [
   {
@@ -128,7 +135,9 @@ const BASE_PRODUCTS = [
     pouches: 2,
     badge: '',
     tags: ['Save 10%'],
+    regionTags: { au: ['Free AU Shipping'] },
     freeShipping: false,
+    freeShippingRegions: ['au'],
   },
   {
     id: 'pack3',
@@ -157,7 +166,11 @@ const PRODUCTS_BY_REGION = Object.fromEntries(
     region,
     BASE_PRODUCTS.map((p) => ({
       ...p,
-      tags: p.tags.map((tag) => (tag === 'Free shipping' && region === 'au' ? 'Free AU Shipping' : tag)),
+      tags: [
+        ...p.tags.map((tag) => (tag === 'Free shipping' && region === 'au' ? 'Free AU Shipping' : tag)),
+        ...((p.regionTags || {})[region] || []),
+      ],
+      freeShipping: p.freeShipping || (p.freeShippingRegions || []).includes(region),
       priceCents: REGION_CONFIG[region].prices[p.id],
     })),
   ]),
