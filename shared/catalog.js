@@ -31,7 +31,6 @@ export const REGION_CONFIG = {
       pack2: 104_00,
       pack3: 148_00,
       pack6: 280_00,
-      starter: 69_00,
     },
   },
   global: {
@@ -49,7 +48,6 @@ export const REGION_CONFIG = {
       pack2: 74_00,
       pack3: 105_00,
       pack6: 199_00,
-      starter: 49_00,
     },
   },
 };
@@ -151,17 +149,6 @@ const BASE_PRODUCTS = [
     badge: 'Best Value',
     tags: ['Save 15%', 'Free shipping'],
     freeShipping: true,
-  },
-  {
-    id: 'starter',
-    name: 'Starter Kit',
-    detail: 'Vitality Blend 60g + stainless scoop or glass jar',
-    // TODO(owner): placeholder SKU — replace once the accessory is confirmed.
-    sku: 'BL-SK-TBC',
-    pouches: 1,
-    badge: '',
-    tags: ['Pouch + accessory'],
-    freeShipping: false,
   },
 ];
 

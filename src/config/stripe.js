@@ -33,14 +33,12 @@ export const PAYMENT_LINKS_BY_REGION = {
   pack2: { onetime: '', subscription: '' }, // 2-Pack — $104.00 / $93.60
   pack3: { onetime: '', subscription: '' }, // 3-Pack — $148.00 / $133.20
   pack6: { onetime: '', subscription: '' }, // 6-Pack — $280.00 / $252.00
-  starter: { onetime: '', subscription: '' }, // Starter Kit — $69.00 / $62.10
   },
   global: {
     single: { onetime: '', subscription: '' }, // Vitality Blend 60g — $49.00 / $44.10
     pack2: { onetime: '', subscription: '' }, // 2-Pack — $74.00 / $66.60
     pack3: { onetime: '', subscription: '' }, // 3-Pack — $105.00 / $94.50
     pack6: { onetime: '', subscription: '' }, // 6-Pack — $199.00 / $179.10
-    starter: { onetime: '', subscription: '' }, // Starter Kit — $49.00 / $44.10
   },
 };
 

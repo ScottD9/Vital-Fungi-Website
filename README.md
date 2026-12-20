@@ -32,7 +32,6 @@ Prices and product data live in one place: `shared/catalog.js` (used by both the
 | `pack2` | 2-Pack (save ~5%) | $104 | $93.60 |
 | `pack3` | 3-Pack (most popular, save ~10%, free AU shipping) | $148 | $133.20 |
 | `pack6` | 6-Pack (best value, save ~15%, free AU shipping) | $280 | $252.00 |
-| `starter` | Starter Kit (Vitality Blend 60g + stainless scoop or glass jar) | $69 | $62.10 |
 
 Free AU shipping on orders over $100 and on every 3-Pack/6-Pack.
 
@@ -80,7 +79,6 @@ Cloudflare Pages `_redirects` cannot match on hostname, so set domain-level redi
 
 - Copy is written to avoid therapeutic/health claims (Australian TGA/FSANZ). Keep it that way when editing.
 - Product imagery shows the **rebrand concept mockups** (sleek matte-black with tealish-green accents), not printed labels. Swap in photos of the final printed pouches when available.
-- Starter Kit accessory (stainless scoop **or** glass jar) and its SKU (`BL-SK-TBC`) are placeholders.
 - Shipping, returns, privacy and terms pages are **drafts**. The 30-day contact window for returns is carried over loosely from the old store's "30-day postage paid returns" and needs confirmation. Shipping rates and delivery timeframes are not stated because they are unconfirmed.
 - No reviews, customer counts, lab-testing or certification badges are included.
 
@@ -103,7 +101,6 @@ Both domains are served by this Pages project.
 | 2-Pack | $104 | $93.60 | $74 | $66.60 |
 | 3-Pack | $148 | $133.20 | $105 | $94.50 |
 | 6-Pack | $280 | $252.00 | $199 | $179.10 |
-| Starter Kit | $69 | $62.10 | $49 | $44.10 |
 
 Free shipping: orders over $100 AUD (.com.au) / over $90 USD (.com), and every 3-Pack/6-Pack. All prices, thresholds and flat shipping fees live in `shared/catalog.js` (`REGION_CONFIG`).
 

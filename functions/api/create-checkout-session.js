@@ -98,14 +98,12 @@ const STRIPE_PRICE_IDS = {
   pack2: { onetime: '', subscription: '' },
   pack3: { onetime: '', subscription: '' },
   pack6: { onetime: '', subscription: '' },
-  starter: { onetime: '', subscription: '' },
   },
   global: {
     single: { onetime: '', subscription: '' },
     pack2: { onetime: '', subscription: '' },
     pack3: { onetime: '', subscription: '' },
     pack6: { onetime: '', subscription: '' },
-    starter: { onetime: '', subscription: '' },
   },
 };
 
