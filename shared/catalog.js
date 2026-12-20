@@ -28,9 +28,9 @@ export const REGION_CONFIG = {
     /** Prices in cents, keyed by product id. */
     prices: {
       single: 55_00,
-      pack2: 104_00,
-      pack3: 148_00,
-      pack6: 280_00,
+      pack2: 99_00,
+      pack3: 140_00,
+      pack6: 264_00,
     },
   },
   global: {
@@ -42,12 +42,12 @@ export const REGION_CONFIG = {
     freeShippingThresholdCents: 90_00,
     shippingPhrase: 'shipping',
     // USD prices — edit here only. Bundle discounts mirror the AUD tiers
-    // (~5% / 10% / 15% off the single-pouch price).
+    // (10% / 15% / 20% off the single-pouch price).
     prices: {
-      single: 39_00,
-      pack2: 74_00,
-      pack3: 105_00,
-      pack6: 199_00,
+      single: 49_00,
+      pack2: 88_00,
+      pack3: 125_00,
+      pack6: 235_00,
     },
   },
 };
@@ -127,7 +127,7 @@ const BASE_PRODUCTS = [
     sku: 'BL-VB-60-P',
     pouches: 2,
     badge: '',
-    tags: ['Save 5%'],
+    tags: ['Save 10%'],
     freeShipping: false,
   },
   {
@@ -137,7 +137,7 @@ const BASE_PRODUCTS = [
     sku: 'BL-VB-60-P',
     pouches: 3,
     badge: 'Most Popular',
-    tags: ['Save 10%', 'Free shipping'],
+    tags: ['Save 15%', 'Free shipping'],
     freeShipping: true,
   },
   {
@@ -147,7 +147,7 @@ const BASE_PRODUCTS = [
     sku: 'BL-VB-60-P',
     pouches: 6,
     badge: 'Best Value',
-    tags: ['Save 15%', 'Free shipping'],
+    tags: ['Save 20%', 'Free shipping'],
     freeShipping: true,
   },
 ];

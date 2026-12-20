@@ -29,9 +29,9 @@ Prices and product data live in one place: `shared/catalog.js` (used by both the
 | id | Product | One-time | Subscribe & Save (10%) |
 |---|---|---|---|
 | `single` | Vitality Blend 60g (30 servings, SKU `BL-VB-60-P`) | $55 | $49.50 |
-| `pack2` | 2-Pack (save ~5%) | $104 | $93.60 |
-| `pack3` | 3-Pack (most popular, save ~10%, free AU shipping) | $148 | $133.20 |
-| `pack6` | 6-Pack (best value, save ~15%, free AU shipping) | $280 | $252.00 |
+| `pack2` | 2-Pack (save ~10%) | $99 | $89.10 |
+| `pack3` | 3-Pack (most popular, save ~15%, free AU shipping) | $140 | $126.00 |
+| `pack6` | 6-Pack (best value, save ~20%, free AU shipping) | $264 | $237.60 |
 
 Free AU shipping on orders over $100 and on every 3-Pack/6-Pack.
 
@@ -97,10 +97,10 @@ Both domains are served by this Pages project.
 
 | Product | AUD one-time | AUD Subscribe & Save | USD one-time | USD Subscribe & Save |
 |---|---|---|---|---|
-| Vitality Blend 60g | $55 | $49.50 | $39 | $35.10 |
-| 2-Pack | $104 | $93.60 | $74 | $66.60 |
-| 3-Pack | $148 | $133.20 | $105 | $94.50 |
-| 6-Pack | $280 | $252.00 | $199 | $179.10 |
+| Vitality Blend 60g | $55 | $49.50 | $49 | $44.10 |
+| 2-Pack | $99 | $89.10 | $88 | $79.20 |
+| 3-Pack | $140 | $126.00 | $125 | $112.50 |
+| 6-Pack | $264 | $237.60 | $235 | $211.50 |
 
 Free shipping: orders over $100 AUD (.com.au) / over $90 USD (.com), and every 3-Pack/6-Pack. All prices, thresholds and flat shipping fees live in `shared/catalog.js` (`REGION_CONFIG`).
 
@@ -115,4 +115,4 @@ Free shipping: orders over $100 AUD (.com.au) / over $90 USD (.com), and every 3
 - AU comparables (official stores): SuperFeast Mason's Mushrooms 50g A$46 / 100g A$70; Teelixir Organic Mushroom Immunity 50g A$46 / 100g A$73.
 - US comparables: BlackGold Elixir 60g US$32.99; Real Mushrooms 5 Defenders 45g US$39.95.
 - Australia Post International Standard to US/Canada (from 1 Jul 2026): A$23.05 up to 250g, A$29.95 up to 500g.
-- USD free-shipping threshold US$90 means only the 3-Pack (US$105) and 6-Pack ship free; a 2-Pack (US$74) pays shipping, covering postage.
+- USD free-shipping threshold US$90 means only the 3-Pack (US$125) and 6-Pack (US$235) ship free; a 2-Pack (US$88) pays shipping, covering postage.

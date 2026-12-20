@@ -30,15 +30,15 @@ import { REGION } from '../js/region.js';
 export const PAYMENT_LINKS_BY_REGION = {
   au: {
   single: { onetime: '', subscription: '' }, // Vitality Blend 60g — $55.00 / $49.50
-  pack2: { onetime: '', subscription: '' }, // 2-Pack — $104.00 / $93.60
-  pack3: { onetime: '', subscription: '' }, // 3-Pack — $148.00 / $133.20
-  pack6: { onetime: '', subscription: '' }, // 6-Pack — $280.00 / $252.00
+  pack2: { onetime: '', subscription: '' }, // 2-Pack — $99.00 / $89.10
+  pack3: { onetime: '', subscription: '' }, // 3-Pack — $140.00 / $126.00
+  pack6: { onetime: '', subscription: '' }, // 6-Pack — $264.00 / $237.60
   },
   global: {
     single: { onetime: '', subscription: '' }, // Vitality Blend 60g — $49.00 / $44.10
-    pack2: { onetime: '', subscription: '' }, // 2-Pack — $74.00 / $66.60
-    pack3: { onetime: '', subscription: '' }, // 3-Pack — $105.00 / $94.50
-    pack6: { onetime: '', subscription: '' }, // 6-Pack — $199.00 / $179.10
+    pack2: { onetime: '', subscription: '' }, // 2-Pack — $88.00 / $79.20
+    pack3: { onetime: '', subscription: '' }, // 3-Pack — $125.00 / $112.50
+    pack6: { onetime: '', subscription: '' }, // 6-Pack — $235.00 / $211.50
   },
 };
 
