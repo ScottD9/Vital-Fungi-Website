@@ -24,11 +24,13 @@ function priceRow(product, mode, label) {
     product.pouches > 1
       ? `<span class="price-per">${money(Math.round(unit / product.pouches), { compact: true })}/pouch</span>`
       : '';
+  const perServing = `<span class="price-per price-serving">${money(Math.round(unit / (product.pouches * 30)))}/serving</span>`;
   return `
     <span class="price price--${mode}">
       <span class="price-label">${label}</span>
       <span class="price-value">${money(unit, { compact: true })}</span>
       ${perPouch}
+      ${perServing}
     </span>`;
 }
 
