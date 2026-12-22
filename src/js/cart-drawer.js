@@ -13,6 +13,23 @@ import { announce, money } from './util.js';
 
 const DISCOUNT_PCT = Math.round(SUBSCRIPTION_DISCOUNT * 100);
 
+// Compact secure-checkout strip (inline SVG only; mirrors the one in index.html).
+const BADGE_FONT = `font-family="system-ui,-apple-system,'Segoe UI',Arial,sans-serif" fill="currentColor" text-anchor="middle"`;
+const badge = (label, width, inner) =>
+  `<li><svg viewBox="0 0 ${width} 24" width="${width}" height="24" role="img" aria-label="${label}"><rect x=".5" y=".5" width="${width - 1}" height="23" rx="4" fill="none" stroke="currentColor" stroke-opacity=".45"/>${inner}</svg></li>`;
+const PAY_TRUST = `
+      <div class="pay-trust pay-trust--compact">
+        <p class="pay-secure"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>SSL encrypted checkout</p>
+        <ul class="pay-badges" aria-label="Accepted payment methods">
+          ${badge('Stripe', 46, `<text x="23" y="16" ${BADGE_FONT} font-size="11" font-weight="700" letter-spacing="-.2">stripe</text>`)}
+          ${badge('Visa', 40, `<text x="20" y="16.5" ${BADGE_FONT} font-size="11.5" font-weight="800" font-style="italic" letter-spacing=".4">VISA</text>`)}
+          ${badge('Mastercard', 40, `<circle cx="16.5" cy="12" r="6" fill="currentColor" fill-opacity=".85"/><circle cx="23.5" cy="12" r="6" fill="none" stroke="currentColor" stroke-width="1.3"/>`)}
+          ${badge('American Express', 42, `<text x="21" y="16" ${BADGE_FONT} font-size="10" font-weight="800" letter-spacing=".5">AMEX</text>`)}
+          ${badge('Apple Pay', 60, `<text x="30" y="16" ${BADGE_FONT} font-size="10.5" font-weight="600">Apple Pay</text>`)}
+          ${badge('Google Pay', 64, `<text x="32" y="16" ${BADGE_FONT} font-size="10.5" font-weight="600">Google Pay</text>`)}
+        </ul>
+      </div>`;
+
 let drawer;
 let body;
 let foot;
@@ -105,6 +122,7 @@ function render() {
       </dl>
       ${totals.hasSubscription ? `<p class="cart-note">Subscription items renew every ${intervalPhrase()}. Cancel or pause anytime.</p>` : ''}
       <button type="button" class="btn btn--primary btn--block" data-checkout data-focus="checkout">Checkout</button>
+      ${PAY_TRUST}
       <p class="cart-note">Prices in ${CURRENCY}${REGION === 'au' ? ', GST included' : ''}. Secure payment by Stripe.</p>`;
   }
 

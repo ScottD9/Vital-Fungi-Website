@@ -38,6 +38,7 @@
     "sku": "BL-VB-60-P",
     "category": "Food, Beverages & Tobacco > Food Items",
     "brand": { "@type": "Brand", "name": "Vital Fungi" },
+    "aggregateRating": { "@type": "AggregateRating", "ratingValue": "5.0", "bestRating": "5", "reviewCount": "11" },
     "offers": {
       "@type": "Offer",
       "url": "https://vitalfunginutrition.com.au/#bundles",
@@ -66,6 +67,7 @@
             <a class="btn btn--ghost" href="#blend">Discover the blend</a>
           </div>
           <p class="hero-note"><span data-region-content="au">From $55 AUD · from $1.47 per serving on the 6-Pack · Free AU shipping on orders of $99+</span><span data-region-content="global" hidden>From $49 USD · from $1.31 per serving on the 6-Pack · Free shipping over $90</span></p>
+          <p class="rating-link"><a href="#reviews"><span class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</span> <span>5.0 · 11 customer reviews</span></a></p>
         </div>
         <div class="hero-art">
           <picture>
@@ -101,6 +103,7 @@
           <p class="eyebrow">Bundles</p>
           <h2 id="bundles-title">Choose your bundle</h2>
           <p><span data-region-content="au">Stock up and save. The more pouches, the lower your cost per serving — from $1.83 on a single pouch down to $1.47 on the 6-Pack. All prices in AUD and include GST.</span><span data-region-content="global" hidden>Stock up and save. The more pouches, the lower your cost per serving — from $1.63 on a single pouch down to $1.31 on the 6-Pack. All prices in USD.</span></p>
+          <p class="rating-link"><a href="#reviews"><span class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</span> <span>5.0 · 11 customer reviews</span></a></p>
         </header>
 
         <form class="selector" data-selector data-mode="onetime" novalidate>
@@ -139,6 +142,17 @@
               </p>
             </div>
             <button type="submit" class="btn btn--primary btn--block">Add to cart</button>
+            <div class="pay-trust">
+              <p class="pay-secure"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>SSL encrypted checkout</p>
+              <ul class="pay-badges" aria-label="Accepted payment methods">
+                <li><svg viewBox="0 0 46 24" width="46" height="24" role="img" aria-label="Stripe"><rect x=".5" y=".5" width="45" height="23" rx="4" fill="none" stroke="currentColor" stroke-opacity=".45"/><text x="23" y="16" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',Arial,sans-serif" font-size="11" font-weight="700" letter-spacing="-.2" fill="currentColor">stripe</text></svg></li>
+                <li><svg viewBox="0 0 40 24" width="40" height="24" role="img" aria-label="Visa"><rect x=".5" y=".5" width="39" height="23" rx="4" fill="none" stroke="currentColor" stroke-opacity=".45"/><text x="20" y="16.5" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',Arial,sans-serif" font-size="11.5" font-weight="800" font-style="italic" letter-spacing=".4" fill="currentColor">VISA</text></svg></li>
+                <li><svg viewBox="0 0 40 24" width="40" height="24" role="img" aria-label="Mastercard"><rect x=".5" y=".5" width="39" height="23" rx="4" fill="none" stroke="currentColor" stroke-opacity=".45"/><circle cx="16.5" cy="12" r="6" fill="currentColor" fill-opacity=".85"/><circle cx="23.5" cy="12" r="6" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></li>
+                <li><svg viewBox="0 0 42 24" width="42" height="24" role="img" aria-label="American Express"><rect x=".5" y=".5" width="41" height="23" rx="4" fill="none" stroke="currentColor" stroke-opacity=".45"/><text x="21" y="16" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',Arial,sans-serif" font-size="10" font-weight="800" letter-spacing=".5" fill="currentColor">AMEX</text></svg></li>
+                <li><svg viewBox="0 0 60 24" width="60" height="24" role="img" aria-label="Apple Pay"><rect x=".5" y=".5" width="59" height="23" rx="4" fill="none" stroke="currentColor" stroke-opacity=".45"/><text x="30" y="16" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',Arial,sans-serif" font-size="10.5" font-weight="600" fill="currentColor">Apple Pay</text></svg></li>
+                <li><svg viewBox="0 0 64 24" width="64" height="24" role="img" aria-label="Google Pay"><rect x=".5" y=".5" width="63" height="23" rx="4" fill="none" stroke="currentColor" stroke-opacity=".45"/><text x="32" y="16" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',Arial,sans-serif" font-size="10.5" font-weight="600" fill="currentColor">Google Pay</text></svg></li>
+              </ul>
+            </div>
             <div class="ship-progress" data-selector-ship></div>
             <p class="ship-context" data-ship-context hidden>Includes what’s already in your cart.</p>
           </div>
@@ -150,6 +164,137 @@
             <p>The cart needs JavaScript. To order without it, email <a href="mailto:support@vitalfunginutrition.com">support@vitalfunginutrition.com</a>.</p>
           </div>
         </noscript>
+
+        <aside class="guarantee" aria-labelledby="guarantee-title">
+          <svg class="guarantee-icon" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true"><path d="M24 4.5l15 5.5v11.5c0 9.6-6.2 17.6-15 21.5-8.800-3.900-15-11.900-15-21.500V10z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M16.500 24.500l5.500 5.500 10-11.500" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div>
+            <h3 id="guarantee-title">30-Day Money-Back Guarantee</h3>
+            <p>Try Vitality Blend for 30 days. If you’re not happy, email <a href="mailto:support@vitalfunginutrition.com">support@vitalfunginutrition.com</a> within 30 days of delivery for a full refund.</p>
+            <p class="guarantee-link"><a href="/returns">Read the returns policy</a></p>
+          </div>
+        </aside>
+
+        <ul class="assurances" aria-label="Quality and shipping">
+          <li><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 19c0-8 5-13 14-14 0 9-5 14-13 14M5 19c2-5 5-8 9-10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>100% Organic Fruiting Bodies</li>
+          <li><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.800 3h10.400a2 2 0 0 0 1.800-3l-5-9V3M7.500 15h9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Third-Party Tested</li>
+          <li><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M2 6h11v10H2zM13 9h4.500l3.500 3.500V16h-8z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="6.500" cy="17.500" r="1.800" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="17" cy="17.500" r="1.800" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>Tracked Shipping</li>
+          <li><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 2.500l7.500 2.800v5.700c0 4.800-3.100 8.800-7.500 10.700-4.400-1.900-7.500-5.900-7.500-10.700V5.300z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M8.500 12.300l2.600 2.600 4.600-5.300" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>30-Day Money-Back Guarantee</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Customer reviews: archived from our previous store, text verbatim -->
+    <section id="reviews" class="section reviews" aria-labelledby="reviews-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow">Reviews</p>
+          <h2 id="reviews-title">What customers said</h2>
+          <p class="reviews-summary"><span class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</span> <span>5.0 average · 11 reviews on our previous store</span></p>
+        </header>
+        <ul class="reviews-grid" data-reviews>
+          <li class="review-card">
+            <span class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</span>
+            <h3 class="review-title">DIVINE POWER 🍄❤️🍃</h3>
+            <blockquote class="review-body"><p>“I was tapping into this new mush era and I was looking for a really good blend thinking of something safe first and my needs. I’m so glad I found Vital Fungi which is 5 in 1 mush supplement - definitely the best one on the market and it’s been a game changer. Feel more energetic, focused, with clear mind and also feel more adapted to stress. It’s part of my daily routine, with my morning coffee, turmeric latte or as afternoon tea. I love the way it dissolves quickly. Thanks ✨🍄✨”</p></blockquote>
+            <p class="review-meta">
+              <span class="review-name">Mafe GoFlo</span>
+              <time datetime="2024-04-24">24 Apr 2024</time>
+            </p>
+          </li>
+          <li class="review-card">
+            <span class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</span>
+            <h3 class="review-title">Incredible</h3>
+            <blockquote class="review-body"><p>“I really love this product, it’s amazing in so many ways. My energy levels are super high after starts taking it and I also noticed that it helps me a lot my digestion after a heavier food and used to feel easily bloated after some foods and I never feel that way anymore. 10/10”</p></blockquote>
+            <p class="review-meta">
+              <span class="review-name">Suzue Santana</span>
+              <time datetime="2024-04-08">8 Apr 2024</time>
+            </p>
+          </li>
+          <li class="review-card">
+            <span class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</span>
+            <p class="review-meta">
+              <span class="review-name">Thatiana Pedrosa</span>
+              <span class="review-verified"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Verified Buyer</span>
+              <time datetime="2024-01-02">2 Jan 2024</time>
+            </p>
+          </li>
+          <li class="review-card">
+            <span class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</span>
+            <blockquote class="review-body"><p>“Great product. My energy is sustained throughout the day. Easy to have as a mushroom tea or in coffee. Highly recommend :)”</p></blockquote>
+            <p class="review-meta">
+              <span class="review-name">Jamie</span>
+              <span class="review-verified"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Verified Buyer</span>
+              <time datetime="2023-11-24">24 Nov 2023</time>
+            </p>
+          </li>
+          <li class="review-card">
+            <span class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</span>
+            <h3 class="review-title">Great supplement</h3>
+            <blockquote class="review-body"><p>“Love the product, been using it for a few months now. I enjoy having pure mushroom tea before bed.”</p></blockquote>
+            <p class="review-meta">
+              <span class="review-name">Rocky</span>
+              <time datetime="2023-11-10">10 Nov 2023</time>
+            </p>
+          </li>
+          <li class="review-card">
+            <span class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</span>
+            <h3 class="review-title">Worth the money!</h3>
+            <blockquote class="review-body"><p>“Super happy with my purchase! Definitely gives me improved focus like others have said and reduces my afternoon crash, generally feel good. I add it to my coffee and you can’t really taste it. I even don’t mind it on it’s own, kinda tastes like tea. If you are looking to get all the amazing benefits of mushrooms this is the way to do it!!”</p></blockquote>
+            <p class="review-meta">
+              <span class="review-name">I.R</span>
+              <time datetime="2023-09-05">5 Sep 2023</time>
+            </p>
+          </li>
+          <li class="review-card review-card--extra">
+            <span class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</span>
+            <h3 class="review-title">True &amp; trusted</h3>
+            <blockquote class="review-body"><p>“This product ticked all the bases! A superb variety of mushroom complex , no added fillers or fluff! It’s been 3rd party tested, which is so important to know you are getting quality ingredients! I mix it in my lemon water juice each morning ( nothing messes with my coffee) and it blends well, no lumps or bitter taste. Great product!”</p></blockquote>
+            <p class="review-meta">
+              <span class="review-name">Marion Dunfotd</span>
+              <time datetime="2023-09-04">4 Sep 2023</time>
+            </p>
+          </li>
+          <li class="review-card review-card--extra">
+            <span class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</span>
+            <h3 class="review-title">A great quality mushroom blend</h3>
+            <blockquote class="review-body"><p>“I start everyday with a scoop of mushroom blend in my thermos of coffee. The benefits are many and have been proven in global research programs. Excellent supplier… fast delivery ! Also im pleased to have the additional peace of mind to know that the product has been third party professionally Lab Tested.”</p></blockquote>
+            <p class="review-meta">
+              <span class="review-name">Rob Dunford</span>
+              <time datetime="2023-09-04">4 Sep 2023</time>
+            </p>
+          </li>
+          <li class="review-card review-card--extra">
+            <span class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</span>
+            <h3 class="review-title">Amazing sleep and sustained energy</h3>
+            <blockquote class="review-body"><p>“Massive fan of the vitality blend! Have this every morning either in my coffee or most often just with hot water and straight down the hatch. My sleep quality is much improved and my energy levels are consistent throughout the day. I used to have a daily crash in energy around 2:30pm where I would feel like going to sleep, now I just power through the day :)”</p></blockquote>
+            <p class="review-meta">
+              <span class="review-name">Jamie Brown</span>
+              <time datetime="2023-09-04">4 Sep 2023</time>
+            </p>
+          </li>
+          <li class="review-card review-card--extra">
+            <span class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</span>
+            <h3 class="review-title">No 2pm Crash.</h3>
+            <blockquote class="review-body"><p>“No joke everyday at 2pm I crash and start reaching for a chocolate bar and afternoon coffee. I’ve noticed since putting the mushrooms in my coffee I don’t feel my energy deplete in the afternoon. It’s crazy even my cravings have suppressed. I was late to reorder and my supply ran out for a week and I started to feel so tired and fatigued again, that’s when I knew it was the mushrooms that helped me so much. I’ve also noticed my brain is working better and I feel so much clearer. I can’t thank vital fungi enough, it’s honestly changed my life :)”</p></blockquote>
+            <p class="review-meta">
+              <span class="review-name">A.</span>
+              <time datetime="2023-09-01">1 Sep 2023</time>
+            </p>
+          </li>
+          <li class="review-card review-card--extra">
+            <span class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</span>
+            <h3 class="review-title">Vitality Mushroom Blend</h3>
+            <blockquote class="review-body"><p>“Just started using and I'm loving it! It dissolves easily in my morning coffee, and I've already noticed a boost in my energy and focus. 👍”</p></blockquote>
+            <p class="review-meta">
+              <span class="review-name">R.S.</span>
+              <time datetime="2023-09-01">1 Sep 2023</time>
+            </p>
+          </li>
+        </ul>
+        <p class="reviews-more" data-reviews-more hidden>
+          <button type="button" class="btn btn--ghost" data-reviews-toggle>Show all 11 reviews</button>
+        </p>
+        <p class="reviews-note">Reviews collected on our previous store, 2023–2024.</p>
       </div>
     </section>
 
@@ -468,7 +613,7 @@
           <details>
             <summary>What is your returns policy?</summary>
             <div class="faq-answer">
-              <p>If something isn’t right with your order, contact us within 30 days of delivery and we’ll work it out with you. Your rights under the Australian Consumer Law always apply. See our <a href="/returns">returns page</a>.</p>
+              <p>Every order is covered by our 30-day money-back guarantee. Try Vitality Blend for 30 days — if you’re not happy, email <a href="mailto:support@vitalfunginutrition.com">support@vitalfunginutrition.com</a> within 30 days of delivery for a full refund. Your rights under the Australian Consumer Law always apply. See our <a href="/returns">returns page</a>.</p>
             </div>
           </details>
           <details>
