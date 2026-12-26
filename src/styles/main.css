@@ -2359,3 +2359,14 @@ a.rating-pill:hover {
 .review-verified {
   margin-left: auto;
 }
+
+/* Trustpilot Review Collector (official TrustBox, dark theme) */
+.trustpilot-collector {
+  max-width: 420px;
+  margin: 2rem auto 0;
+  text-align: center;
+}
+
+.trustpilot-collector .trustpilot-widget a {
+  color: var(--teal);
+}
